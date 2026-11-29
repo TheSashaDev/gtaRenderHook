@@ -1,7 +1,7 @@
 // Unit and fuzz tests for saik.hpp. Build:
-//   g++ -std=c++17 -O2 -Wall -Wextra -I ../include test_saik.cpp -o test_saik
-//   cl /std:c++17 /EHsc /W4 /I ..\include test_saik.cpp
-// Exit code 0 = all checks passed.
+//   g++ -std=c++17 -O2 -Wall -Wextra -I ../include test_saik.cpp minmax_macro_guard.cpp -o test_saik
+//   cl /std:c++17 /EHsc /W4 /I ..\include test_saik.cpp minmax_macro_guard.cpp
+// Optional argument: RNG seed for the fuzz tests. Exit code 0 = all checks passed.
 #include "saik/saik.hpp"
 
 #include <cfloat>
@@ -12,6 +12,11 @@
 
 using saik::Quat;
 using saik::Vec3;
+
+// Defined in minmax_macro_guard.cpp (saik.hpp compiled under windows.h-style min/max macros).
+saik::FootPlacementResult SaikMacroGuardRun(const saik::FootPlacementSettings& settings,
+                                            const saik::FootPlacementInput& in, int frames);
+saik::TwoBoneIkResult SaikMacroGuardSolve(const saik::TwoBoneIkInput& in);
 
 namespace {
 
@@ -671,48 +676,48 @@ void TestSoftReach() {
 // ---------------------------------------------------------------------------
 void TestRobustness() {
     const float inf = std::numeric_limits<float>::infinity();
-    const float nan = std::numeric_limits<float>::quiet_NaN();
+    const float qnan = std::numeric_limits<float>::quiet_NaN();
 
     // Spring: absurd but finite or non-finite arguments never produce NaN
     saik::Spring s;
     CHECK(std::isfinite(s.Update(1.0f, 0.1f, FLT_MAX)));
     CHECK(Near(s.value, 1.0f, 1e-6f));
     CHECK(std::isfinite(s.Update(inf, 0.1f, 0.016f)));
-    CHECK(std::isfinite(s.Update(nan, 0.1f, 0.016f)));
-    CHECK(std::isfinite(s.Update(2.0f, nan, 0.016f)));
-    CHECK(std::isfinite(s.Update(2.0f, 0.1f, nan)));
+    CHECK(std::isfinite(s.Update(qnan, 0.1f, 0.016f)));
+    CHECK(std::isfinite(s.Update(2.0f, qnan, 0.016f)));
+    CHECK(std::isfinite(s.Update(2.0f, 0.1f, qnan)));
     CHECK(std::isfinite(s.Update(2.0f, 0.1f, inf)));
     CHECK(std::isfinite(s.Update(2.0f, FLT_MAX, 0.016f)));
-    s.value = nan;  // poisoned state recovers
+    s.value = qnan;  // poisoned state recovers
     CHECK(std::isfinite(s.Update(3.0f, 0.1f, 0.016f)));
-    s.value = nan;  // ... even when the same call also has invalid input
-    CHECK(std::isfinite(s.Update(nan, 0.1f, 0.1f)));
-    s.value = nan;
+    s.value = qnan;  // ... even when the same call also has invalid input
+    CHECK(std::isfinite(s.Update(qnan, 0.1f, 0.1f)));
+    s.value = qnan;
     s.velocity = inf;
-    CHECK(std::isfinite(s.Update(1.0f, 0.1f, nan)));
+    CHECK(std::isfinite(s.Update(1.0f, 0.1f, qnan)));
     CHECK(std::isfinite(s.velocity));
 
     // Normalization of non-finite / huge vectors
     CHECK(saik::IsFinite(saik::NormalizeOr(Vec3{FLT_MAX, FLT_MAX, 0.0f}, Vec3{0.0f, 0.0f, 1.0f})));
     CHECK(Near(saik::NormalizeOr(Vec3{inf, 0.0f, 0.0f}, Vec3{0.0f, 0.0f, 1.0f}), Vec3{0.0f, 0.0f, 1.0f}, 0.0f));
-    CHECK(Near(saik::NormalizeOr(Vec3{nan, 0.0f, 0.0f}, Vec3{0.0f, 1.0f, 0.0f}), Vec3{0.0f, 1.0f, 0.0f}, 0.0f));
+    CHECK(Near(saik::NormalizeOr(Vec3{qnan, 0.0f, 0.0f}, Vec3{0.0f, 1.0f, 0.0f}), Vec3{0.0f, 1.0f, 0.0f}, 0.0f));
     CHECK(saik::IsFinite(saik::Normalize(Quat{inf, 0.0f, 0.0f, 1.0f})));
-    CHECK(saik::IsFinite(saik::Normalize(Quat{nan, nan, nan, nan})));
-    CHECK(Near(saik::Saturate(nan), 0.0f, 0.0f));
+    CHECK(saik::IsFinite(saik::Normalize(Quat{qnan, qnan, qnan, qnan})));
+    CHECK(Near(saik::Saturate(qnan), 0.0f, 0.0f));
 
     // Two-bone IK with non-finite input: identity deltas
     saik::TwoBoneIkInput in;
     in.root = {0.0f, 0.0f, 1.0f};
     in.mid = {0.0f, 0.05f, 0.55f};
     in.end = {0.0f, 0.0f, 0.1f};
-    in.target = {nan, 0.0f, 0.0f};
+    in.target = {qnan, 0.0f, 0.0f};
     saik::TwoBoneIkResult r = saik::SolveTwoBoneIk(in);
     CHECK(SameRotation(r.rootDelta, Quat::Identity(), 0.0f) && SameRotation(r.midDelta, Quat::Identity(), 0.0f));
     CHECK(Near(r.end, in.end, 0.0f));
     in.target = {0.0f, 0.0f, 0.2f};
     in.pole = {inf, 0.0f, 0.0f};
-    in.poleWeight = nan;
-    in.maxExtension = nan;
+    in.poleWeight = qnan;
+    in.maxExtension = qnan;
     in.softness = inf;
     r = saik::SolveTwoBoneIk(in);
     CHECK(saik::IsFinite(r.end) && saik::IsFinite(r.mid) && saik::IsFinite(r.rootDelta) && saik::IsFinite(r.midDelta));
@@ -759,11 +764,11 @@ void TestRobustness() {
     CHECK(saik::AngleOf(fr.right.footDelta) < 1e-4f);
 
     // Foot placement: NaN everywhere stays finite and becomes a no-op
-    fin.left.hip = {nan, nan, nan};
+    fin.left.hip = {qnan, qnan, qnan};
     fin.right.groundPoint = {inf, 0.0f, 0.0f};
-    fin.animGroundHeight = nan;
-    fin.up = {nan, 0.0f, 0.0f};
-    fin.weight = nan;
+    fin.animGroundHeight = qnan;
+    fin.up = {qnan, 0.0f, 0.0f};
+    fin.weight = qnan;
     fin.dt = FLT_MAX;
     fr = fp.Update(fin);
     CHECK(std::isfinite(fr.pelvisOffset));
@@ -793,6 +798,131 @@ void TestApplyToWorld() {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Broken config values (NaN, inf, negative limits) are replaced by defaults, so
+// they can never produce NaN poses or inverted std::clamp bounds (UB, and an
+// assertion in MSVC debug builds).
+void TestSettingsSanitized() {
+    const float inf = std::numeric_limits<float>::infinity();
+    const float qnan = std::numeric_limits<float>::quiet_NaN();
+    const saik::FootPlacementSettings d{};
+    const float bad[] = {qnan, inf, -inf, -1.0f};
+    for (const float b : bad) {
+        saik::FootPlacementSettings s;
+        s.maxStepUp = s.maxStepDown = s.maxPelvisDrop = s.maxPelvisRaise = b;
+        s.maxFootTilt = s.ankleHeight = s.swingLiftStart = s.swingLiftEnd = b;
+        s.footHalflife = s.pelvisHalflife = s.tiltHalflife = b;
+        s.maxExtension = s.reachSoftness = s.minGroundCos = b;
+        saik::FootPlacement fp(s);
+        const saik::FootPlacementSettings& g = fp.Settings();
+        CHECK(g.maxStepUp == d.maxStepUp && g.maxStepDown == d.maxStepDown);
+        CHECK(g.maxPelvisDrop == d.maxPelvisDrop && g.maxPelvisRaise == d.maxPelvisRaise);
+        CHECK(g.maxFootTilt == d.maxFootTilt && g.ankleHeight == d.ankleHeight);
+        CHECK(g.footHalflife == d.footHalflife && g.pelvisHalflife == d.pelvisHalflife);
+        CHECK(g.tiltHalflife == d.tiltHalflife);
+        CHECK(std::isfinite(g.swingLiftStart) && std::isfinite(g.swingLiftEnd));
+        CHECK(std::isfinite(g.maxExtension) && std::isfinite(g.reachSoftness));
+        CHECK(g.minGroundCos >= -1.0f && g.minGroundCos <= 1.0f);
+
+        // Cliff under one foot, wall under the other, tilted ground: still finite and inside the default limits.
+        Stance st = MakeStance(0.0f, g.ankleHeight);
+        st.left.groundHit = st.right.groundHit = true;
+        st.left.groundPoint = {-0.1f, 0.0f, -2.0f};
+        st.right.groundPoint = {0.1f, 0.0f, 3.0f};
+        st.left.groundNormal = saik::NormalizeOr(Vec3{0.3f, 0.0f, 1.0f}, Vec3{0.0f, 0.0f, 1.0f});
+        saik::FootPlacementInput in;
+        in.left = st.left;
+        in.right = st.right;
+        in.kneeForward = {0.0f, 1.0f, 0.0f};
+        const saik::FootPlacementResult r = RunFrames(fp, in, 120);
+        CHECK(std::isfinite(r.pelvisOffset));
+        CHECK(r.pelvisOffset >= -d.maxPelvisDrop - 1e-4f && r.pelvisOffset <= d.maxPelvisRaise + 1e-4f);
+        CHECK(std::isfinite(r.left.ankleOffset) && std::isfinite(r.right.ankleOffset));
+        CHECK(saik::IsFinite(r.left.ik.mid) && saik::IsFinite(r.left.ik.end));
+        CHECK(saik::IsFinite(r.right.ik.mid) && saik::IsFinite(r.right.ik.end));
+        CHECK(IsUnit(r.left.footDelta, 1e-4f) && IsUnit(r.right.footDelta, 1e-4f));
+    }
+    {
+        // Negative drop larger than the raise: inverted clamp bounds without sanitizing.
+        saik::FootPlacementSettings s;
+        s.maxPelvisDrop = -0.5f;
+        s.maxPelvisRaise = 0.1f;
+        s.maxStepDown = -0.3f;
+        s.maxStepUp = 0.2f;
+        saik::FootPlacement fp;
+        fp.SetSettings(s);
+        CHECK(fp.Settings().maxPelvisDrop == d.maxPelvisDrop);
+        CHECK(fp.Settings().maxPelvisRaise == 0.1f);
+        CHECK(fp.Settings().maxStepDown == d.maxStepDown);
+        CHECK(fp.Settings().maxStepUp == 0.2f);
+    }
+    {
+        // Valid values pass through untouched; zero limits are allowed (feature off).
+        saik::FootPlacementSettings s;
+        s.maxStepUp = 0.0f;
+        s.maxStepDown = 0.3f;
+        s.maxPelvisDrop = 0.0f;
+        s.maxPelvisRaise = 0.0f;
+        s.maxFootTilt = 0.2f;
+        s.ankleHeight = 0.11f;
+        s.swingLiftStart = 0.05f;
+        s.swingLiftEnd = 0.25f;
+        s.footHalflife = 0.0f;
+        s.pelvisHalflife = 0.1f;
+        s.tiltHalflife = 0.0f;
+        s.maxExtension = 0.98f;
+        s.reachSoftness = 0.03f;
+        s.minGroundCos = 0.5f;
+        const saik::FootPlacementSettings g = saik::SanitizeSettings(s);
+        CHECK(g.maxStepUp == s.maxStepUp && g.maxStepDown == s.maxStepDown);
+        CHECK(g.maxPelvisDrop == s.maxPelvisDrop && g.maxPelvisRaise == s.maxPelvisRaise);
+        CHECK(g.maxFootTilt == s.maxFootTilt && g.ankleHeight == s.ankleHeight);
+        CHECK(g.swingLiftStart == s.swingLiftStart && g.swingLiftEnd == s.swingLiftEnd);
+        CHECK(g.footHalflife == s.footHalflife && g.pelvisHalflife == s.pelvisHalflife);
+        CHECK(g.tiltHalflife == s.tiltHalflife && g.maxExtension == s.maxExtension);
+        CHECK(g.reachSoftness == s.reachSoftness && g.minGroundCos == s.minGroundCos);
+
+        // Out-of-range but finite: tilt capped at pi, cosine clamped to [-1, 1].
+        s.maxFootTilt = 10.0f;
+        s.minGroundCos = 3.0f;
+        const saik::FootPlacementSettings c = saik::SanitizeSettings(s);
+        CHECK(c.maxFootTilt == saik::kPi && c.minGroundCos == 1.0f);
+    }
+}
+
+// saik.hpp compiled under windows.h-style min/max macros gives the same results.
+void TestMinMaxMacroGuard() {
+    const saik::FootPlacementSettings settings{};
+    Stance st = MakeStance(0.0f, settings.ankleHeight);
+    st.left.groundHit = st.right.groundHit = true;
+    st.left.groundPoint = {-0.1f, 0.0f, 0.12f};
+    st.right.groundPoint = {0.1f, 0.0f, -0.08f};
+    st.left.groundNormal = saik::NormalizeOr(Vec3{0.2f, 0.1f, 1.0f}, Vec3{0.0f, 0.0f, 1.0f});
+    saik::FootPlacementInput in;
+    in.left = st.left;
+    in.right = st.right;
+    in.kneeForward = {0.0f, 1.0f, 0.0f};
+    const saik::FootPlacementResult a = SaikMacroGuardRun(settings, in, 90);
+    saik::FootPlacement fp(settings);
+    const saik::FootPlacementResult b = RunFrames(fp, in, 90);
+    CHECK(std::isfinite(a.pelvisOffset) && Near(a.pelvisOffset, b.pelvisOffset, 1e-6f));
+    CHECK(Near(a.left.ik.end, b.left.ik.end, 1e-6f) && Near(a.right.ik.end, b.right.ik.end, 1e-6f));
+    CHECK(Near(a.left.ik.mid, b.left.ik.mid, 1e-6f) && Near(a.right.ik.mid, b.right.ik.mid, 1e-6f));
+    CHECK(SameRotation(a.left.footDelta, b.left.footDelta, 1e-6f));
+    CHECK(a.left.ik.reached == b.left.ik.reached && a.right.ik.reached == b.right.ik.reached);
+
+    saik::TwoBoneIkInput ik;
+    ik.root = {0.0f, 0.0f, 1.0f};
+    ik.mid = {0.0f, 0.08f, 0.55f};
+    ik.end = {0.0f, 0.0f, 0.1f};
+    ik.target = {0.05f, 0.1f, 0.3f};
+    const saik::TwoBoneIkResult x = SaikMacroGuardSolve(ik);
+    const saik::TwoBoneIkResult y = saik::SolveTwoBoneIk(ik);
+    CHECK(x.reached && y.reached);
+    CHECK(Near(x.end, y.end, 1e-6f) && Near(x.mid, y.mid, 1e-6f));
+    CHECK(SameRotation(x.rootDelta, y.rootDelta, 1e-6f) && SameRotation(x.midDelta, y.midDelta, 1e-6f));
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -815,6 +945,8 @@ int main(int argc, char** argv) {
     TestSoftReach();
     TestRobustness();
     TestApplyToWorld();
+    TestSettingsSanitized();
+    TestMinMaxMacroGuard();
 
     std::printf("saik tests: %d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;

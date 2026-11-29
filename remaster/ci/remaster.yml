@@ -1,0 +1,71 @@
+# GTA SA Remaster CI. One-time install: save as .github/workflows/remaster.yml on
+# the remaster branch. All logic lives in remaster/ci/ and in each module's
+# ci-linux.sh / ci-msvc.sh. Logs are published to the ci-logs/* branches.
+name: remaster
+
+on:
+  push:
+    branches: [remaster]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remaster-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash remaster/ci/linux.sh 2>&1 | tee ci.log
+        shell: bash
+      - if: always()
+        continue-on-error: true
+        shell: bash
+        env: { LOG_BRANCH: ci-logs/linux, JOB_STATUS: "${{ job.status }}", GH_TOKEN: "${{ github.token }}" }
+        run: bash remaster/ci/publish-log.sh
+
+  msvc:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix: { arch: [Win32, x64], config: [Release, Debug] }
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash remaster/ci/msvc.sh ${{ matrix.arch }} ${{ matrix.config }} 2>&1 | tee ci.log
+        shell: bash
+      - if: always() && matrix.config == 'Release'
+        uses: actions/upload-artifact@v6
+        with: { name: "remaster-plugins-${{ matrix.arch }}", path: build/artifacts, if-no-files-found: ignore }
+      - if: always()
+        continue-on-error: true
+        shell: bash
+        env: { LOG_BRANCH: "ci-logs/msvc-${{ matrix.arch }}-${{ matrix.config }}", JOB_STATUS: "${{ job.status }}", GH_TOKEN: "${{ github.token }}" }
+        run: bash remaster/ci/publish-log.sh
+
+  renderer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File remaster/ci/setup-vulkan.ps1
+        shell: pwsh
+      - uses: lukka/run-vcpkg@v11
+        with: { runVcpkgInstall: false, vcpkgGitCommitId: 73248d88e09d43dfd7836902462a64fd2a43387b }
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File remaster/ci/vcpkg-install.ps1
+        shell: pwsh
+      - run: bash remaster/ci/renderer.sh 2>&1 | tee ci.log
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: gtasa-renderhook, path: artifacts/gtasa, if-no-files-found: warn }
+      - if: always()
+        continue-on-error: true
+        shell: bash
+        env: { LOG_BRANCH: ci-logs/renderer, JOB_STATUS: "${{ job.status }}", GH_TOKEN: "${{ github.token }}" }
+        run: bash remaster/ci/publish-log.sh

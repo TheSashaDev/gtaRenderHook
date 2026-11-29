@@ -9,7 +9,7 @@ target_compile_features(saik INTERFACE cxx_std_17)
 # Tests only when this directory is the top-level project (CI, local runs).
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     enable_testing()
-    add_executable(test_saik tests/test_saik.cpp)
+    add_executable(test_saik tests/test_saik.cpp tests/minmax_macro_guard.cpp)
     target_link_libraries(test_saik PRIVATE saik)
     if(MSVC)
         # The robustness tests overflow floats on purpose (FLT_MAX, inf); MSVC may

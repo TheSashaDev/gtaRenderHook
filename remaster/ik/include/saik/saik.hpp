@@ -10,6 +10,9 @@
 // Quaternion convention: (x, y, z, w), Hamilton product,
 // (a * b) applied to v == a applied to (b applied to v).
 //
+// Safe to include after <windows.h> without NOMINMAX: std::min/std::max are
+// always called as (std::min)(...) so the min/max macros never expand.
+//
 // MIT License. Copyright (c) 2026 GTA SA Remaster contributors.
 #pragma once
 
@@ -160,7 +163,7 @@ inline Quat ClampAngle(const Quat& q, float maxAngle) {
     if (n.w < 0.0f) n = Quat{-n.x, -n.y, -n.z, -n.w};
     if (AngleOf(n) <= maxAngle) return n;
     const Vec3 axis = NormalizeOr(Vec3{n.x, n.y, n.z}, Vec3{0.0f, 0.0f, 1.0f});
-    return FromAxisAngle(axis, std::max(maxAngle, 0.0f));
+    return FromAxisAngle(axis, (std::max)(maxAngle, 0.0f));
 }
 
 // Normalized lerp along the shortest path, t clamped to [0, 1].
@@ -235,11 +238,11 @@ struct Spring {
             velocity = 0.0f;
             return value;
         }
-        const float j0 = value - goal;
-        const float j1 = velocity + j0 * y;
+        const float c0 = value - goal;
+        const float c1 = velocity + c0 * y;
         const float eydt = std::exp(-ydt);
-        value = eydt * (j0 + j1 * dt) + goal;
-        velocity = eydt * (velocity - j1 * y * dt);
+        value = eydt * (c0 + c1 * dt) + goal;
+        velocity = eydt * (velocity - c1 * y * dt);
         return value;
     }
 };
@@ -298,14 +301,14 @@ inline TwoBoneIkResult SolveTwoBoneIk(const TwoBoneIkInput& in) {
     const float fullLen = upperLen + lowerLen;
     const float maxExtension = std::isfinite(in.maxExtension) ? std::clamp(in.maxExtension, 0.5f, 1.0f) : 0.999f;
     const float softness = std::isfinite(in.softness) ? std::clamp(in.softness, 0.0f, 0.25f) : 0.0f;
-    const float minReach = std::max(std::fabs(upperLen - lowerLen) * 1.0001f + 1e-4f, 1e-4f);
-    const float maxReach = std::max(fullLen * maxExtension, minReach);
+    const float minReach = (std::max)(std::fabs(upperLen - lowerLen) * 1.0001f + 1e-4f, 1e-4f);
+    const float maxReach = (std::max)(fullLen * maxExtension, minReach);
 
     // Soft reach: identity up to max(animated reach, soft start), then an
     // exponential approach to maxReach that is continuous with slope 1.
     const float animatedReach = Length(rootToEnd);
     const float softStart =
-        std::clamp(std::max(fullLen * (maxExtension - softness), animatedReach), minReach, maxReach);
+        std::clamp((std::max)(fullLen * (maxExtension - softness), animatedReach), minReach, maxReach);
     const float band = maxReach - softStart;
     float dist = targetDist;
     if (dist > softStart) {
@@ -324,7 +327,7 @@ inline TwoBoneIkResult SolveTwoBoneIk(const TwoBoneIkInput& in) {
     const Vec3 poleBend = IsFinite(in.pole) ? NormalizeOr(RejectFrom(in.pole, dir), Vec3{}) : Vec3{};
     if (Dot(poleBend, poleBend) > 0.25f) {
         const float autoWeight = 1.0f - SmoothStep(0.005f, 0.03f, bendAmount);
-        const float w = std::max(Saturate(in.poleWeight), autoWeight);
+        const float w = (std::max)(Saturate(in.poleWeight), autoWeight);
         bendDir = NormalizeOr(Lerp(bendDir, poleBend, w), poleBend);
     }
     // Guarantee a unit vector exactly perpendicular to dir (bone lengths depend on it).
@@ -333,7 +336,7 @@ inline TwoBoneIkResult SolveTwoBoneIk(const TwoBoneIkInput& in) {
     // Law of cosines: angle at the root between dir and root->mid.
     const float cosA = std::clamp(
         (upperLen * upperLen + dist * dist - lowerLen * lowerLen) / (2.0f * upperLen * dist), -1.0f, 1.0f);
-    const float sinA = std::sqrt(std::max(0.0f, 1.0f - cosA * cosA));
+    const float sinA = std::sqrt((std::max)(0.0f, 1.0f - cosA * cosA));
 
     const Vec3 newMid = in.root + dir * (upperLen * cosA) + bendDir * (upperLen * sinA);
     const Vec3 newEnd = in.root + dir * dist;
@@ -377,6 +380,30 @@ struct FootPlacementSettings {
     float minGroundCos = 0.2f;     // ignore slope alignment for normals steeper than ~78 deg or facing down
 };
 
+// Replaces invalid settings (NaN, inf, negative limits) with the defaults so a
+// broken config file can never produce NaN poses or inverted std::clamp bounds.
+inline FootPlacementSettings SanitizeSettings(const FootPlacementSettings& s) {
+    const FootPlacementSettings d{};
+    const auto nonNegative = [](float v, float fallback) { return std::isfinite(v) && v >= 0.0f ? v : fallback; };
+    const auto finite = [](float v, float fallback) { return std::isfinite(v) ? v : fallback; };
+    FootPlacementSettings o;
+    o.maxStepUp = nonNegative(s.maxStepUp, d.maxStepUp);
+    o.maxStepDown = nonNegative(s.maxStepDown, d.maxStepDown);
+    o.maxPelvisDrop = nonNegative(s.maxPelvisDrop, d.maxPelvisDrop);
+    o.maxPelvisRaise = nonNegative(s.maxPelvisRaise, d.maxPelvisRaise);
+    o.maxFootTilt = (std::min)(nonNegative(s.maxFootTilt, d.maxFootTilt), kPi);
+    o.ankleHeight = nonNegative(s.ankleHeight, d.ankleHeight);
+    o.swingLiftStart = finite(s.swingLiftStart, d.swingLiftStart);
+    o.swingLiftEnd = finite(s.swingLiftEnd, d.swingLiftEnd);
+    o.footHalflife = nonNegative(s.footHalflife, d.footHalflife);
+    o.pelvisHalflife = nonNegative(s.pelvisHalflife, d.pelvisHalflife);
+    o.tiltHalflife = nonNegative(s.tiltHalflife, d.tiltHalflife);
+    o.maxExtension = finite(s.maxExtension, d.maxExtension);
+    o.reachSoftness = finite(s.reachSoftness, d.reachSoftness);
+    o.minGroundCos = std::clamp(finite(s.minGroundCos, d.minGroundCos), -1.0f, 1.0f);
+    return o;
+}
+
 struct LegInput {
     Vec3 hip;    // thigh joint position (animated pose)
     Vec3 knee;   // calf joint position
@@ -410,10 +437,11 @@ struct FootPlacementResult {
 
 class FootPlacement {
 public:
-    explicit FootPlacement(const FootPlacementSettings& settings = FootPlacementSettings{}) : m_settings(settings) {}
+    explicit FootPlacement(const FootPlacementSettings& settings = FootPlacementSettings{})
+        : m_settings(SanitizeSettings(settings)) {}
 
     const FootPlacementSettings& Settings() const { return m_settings; }
-    void SetSettings(const FootPlacementSettings& settings) { m_settings = settings; }
+    void SetSettings(const FootPlacementSettings& settings) { m_settings = SanitizeSettings(settings); }
 
     // Call on spawn, teleport, vehicle exit, ragdoll recovery, etc.
     void Reset() {
@@ -427,12 +455,12 @@ public:
     FootPlacementResult Update(const FootPlacementInput& in) {
         const Vec3 up = NormalizeOr(in.up, Vec3{0.0f, 0.0f, 1.0f});
         const float weight = std::isfinite(in.weight) ? Saturate(in.weight) : 0.0f;
-        const float dt = std::isfinite(in.dt) ? std::max(in.dt, 0.0f) : 0.0f;
+        const float dt = std::isfinite(in.dt) ? (std::max)(in.dt, 0.0f) : 0.0f;
 
         const float leftGoal = GroundDelta(in.left, in.animGroundHeight, up) * weight;
         const float rightGoal = GroundDelta(in.right, in.animGroundHeight, up) * weight;
         const float pelvisGoal =
-            std::clamp(std::min(leftGoal, rightGoal), -m_settings.maxPelvisDrop, m_settings.maxPelvisRaise);
+            std::clamp((std::min)(leftGoal, rightGoal), -m_settings.maxPelvisDrop, m_settings.maxPelvisRaise);
 
         FootPlacementResult out;
         out.pelvisOffset = m_pelvis.Update(pelvisGoal, m_settings.pelvisHalflife, dt);
