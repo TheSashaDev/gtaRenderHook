@@ -1,0 +1,4 @@
+{
+  "GRASS": {"density": 0.12, "min_spacing": 1.5, "max_slope": 35, "models": [1337], "scale_min": 0.85, "scale_max": 1.15, "rotation_min": 0, "rotation_max": 360},
+  "_default": {"density": 0.05, "min_spacing": 2.0, "max_slope": 35, "models": [1337], "scale_min": 0.9, "scale_max": 1.1}
+}
