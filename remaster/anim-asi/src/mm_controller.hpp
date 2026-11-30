@@ -44,6 +44,9 @@ struct TickInput {
     const Pose* vanillaPose = nullptr;
     GameplayState state{};
     float dt = 1.0f / 60.0f;
+    bool gaitEnabled = false;
+    float gaitVelocityScale = 1.0f;
+    float gaitTrajectoryHalflifeBias = 0.0f;
 };
 
 struct TickResult {
@@ -122,7 +125,13 @@ public:
         if (input.state.IsDisabled()) return BlendOut(input, result);
 
         const float dt = std::isfinite(input.dt) && input.dt > 0.0f ? input.dt : 0.0f;
-        const Vec3 velocity = samm::FiniteOr(input.desiredVelocity);
+        Vec3 velocity = samm::FiniteOr(input.desiredVelocity);
+        if (input.gaitEnabled && std::isfinite(input.gaitVelocityScale) && input.gaitVelocityScale >= 0.0f) {
+            velocity = velocity * input.gaitVelocityScale;
+        }
+        const float safeBias = input.gaitEnabled && std::isfinite(input.gaitTrajectoryHalflifeBias) && input.gaitTrajectoryHalflifeBias >= 0.0f
+            ? input.gaitTrajectoryHalflifeBias : 0.0f;
+        m_trajectory.SetHalflife(m_settings.trajectoryHalflife + safeBias);
         const Vec3 facing = saik::NormalizeOr(samm::FiniteOr(input.desiredFacing), Vec3{0.0f, 1.0f, 0.0f});
         const bool intentChanged = !m_haveIntent || Different(velocity, m_lastVelocity) || Different(facing, m_lastFacing);
         m_lastVelocity = velocity;
