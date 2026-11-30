@@ -630,6 +630,8 @@ struct TrajectoryState { Vec3 position; Vec3 velocity; Vec3 facing{0.0f, 1.0f, 0
 class TrajectoryController {
 public:
     explicit TrajectoryController(float halflife = 0.18f) : m_halflife(halflife) { m_velocity.Reset(); m_facing.Reset(Vec3{0.0f, 1.0f, 0.0f}); }
+    void SetHalflife(float halflife) noexcept { if (std::isfinite(halflife) && halflife > kEpsilon) m_halflife = halflife; }
+    float Halflife() const noexcept { return m_halflife; }
     void Reset(const Vec3& position = Vec3{}, const Vec3& facing = Vec3{0.0f, 1.0f, 0.0f}) { m_position = FiniteOr(position); m_velocity.Reset(); m_velocity.Update(Vec3{}, 0.0f, 0.0f); m_facing.Reset(saik::NormalizeOr(facing, Vec3{0.0f, 1.0f, 0.0f})); }
     TrajectoryState Update(const Vec3& desiredVelocity, const Vec3& desiredFacing, float dt, const std::array<float, kTrajectorySamples>& futureSeconds = {0.333333f, 0.666667f, 1.0f}) {
         const float safeDt = std::isfinite(dt) && dt > 0.0f ? dt : 0.0f;
