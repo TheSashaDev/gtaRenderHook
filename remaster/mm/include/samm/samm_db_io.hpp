@@ -3,12 +3,14 @@
 // All integers/floats are decoded explicitly as little-endian; no host
 // struct layout or alignment is part of the file format.
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <fstream>
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 #include "samm/samm.hpp"
 namespace saanim {
