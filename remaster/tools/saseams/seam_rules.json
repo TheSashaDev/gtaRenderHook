@@ -1,0 +1,1 @@
+{"models":{"_default":{"blend_band_height":0.50,"noise_scale":2.0}},"decals":{"default":{"type":"dirt","spacing":1.0,"half_extents":[0.45,0.12,0.015]},"grass:concrete":{"type":"grass_edge","spacing":0.8},"sand:concrete":{"type":"sand_drift","spacing":1.2}},"default_ground_material":0}
