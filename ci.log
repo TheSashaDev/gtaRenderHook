@@ -1,0 +1,638 @@
+cmake version 4.5.0
+
+=== remaster/anim-asi/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (15.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/anim-asi-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  dllmain.cpp
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_pose_space.vcxproj]
+  test_pose_space.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_ik_pipeline_reactions.vcxproj]
+  test_ik_pipeline_reactions.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_integrated_pipeline.vcxproj]
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_mm_controller.vcxproj]
+  test_integrated_pipeline.cpp
+  test_mm_controller.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_reaction_providers.vcxproj]
+  test_reaction_providers.cpp
+  test_pose_space.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_pose_space.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  test_integrated_pipeline.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_integrated_pipeline.exe
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\test_reactions.vcxproj]
+  test_reactions.cpp
+  test_mm_controller.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_mm_controller.exe
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80): error C2512: 'saik::LookAtSolver': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+      Constructor for class 'saik::LookAtSolver' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80): error C2512: 'saik::HandBraceSolver': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+      Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80): error C2512: 'saik::SlopeLeanSolver': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+      Constructor for class 'saik::SlopeLeanSolver' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80): error C2512: 'saik::StairPelvisDamping': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+      Constructor for class 'saik::StairPelvisDamping' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80): error C2512: 'saik::CollisionFlinch': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+      Constructor for class 'saik::CollisionFlinch' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(53,30): error C2512: '`anonymous-namespace'::ReactionSlot': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(53,30):
+      Invalid aggregate initialization
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::LookAtSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::LookAtSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::SlopeLeanSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::SlopeLeanSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::StairPelvisDamping': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::StairPelvisDamping' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::CollisionFlinch': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::CollisionFlinch' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(89,805): error C2668: '`anonymous-namespace'::MatrixRotation': ambiguous call to overloaded function [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(84,6):
+      could be '`anonymous-namespace'::Quat `anonymous-namespace'::MatrixRotation(const ik_pipeline::Mat34 &) noexcept'
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\ik_pipeline_reactions.hpp(257,19):
+      or       'saik::Quat ik_pipeline::MatrixRotation(const ik_pipeline::Mat34 &)' [found using argument-dependent lookup]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(89,805):
+      while trying to match the argument list '(_Ty)'
+          with
+          [
+              _Ty=ik_pipeline::Mat34
+          ]
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(89,1019): error C2668: '`anonymous-namespace'::MatrixRotation': ambiguous call to overloaded function [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(84,6):
+      could be '`anonymous-namespace'::Quat `anonymous-namespace'::MatrixRotation(const ik_pipeline::Mat34 &) noexcept'
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\ik_pipeline_reactions.hpp(257,19):
+      or       'saik::Quat ik_pipeline::MatrixRotation(const ik_pipeline::Mat34 &)' [found using argument-dependent lookup]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(89,1019):
+      while trying to match the argument list '(_Ty)'
+          with
+          [
+              _Ty=ik_pipeline::Mat34
+          ]
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(98,24): error C2668: '`anonymous-namespace'::MatrixRotation': ambiguous call to overloaded function [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(84,6):
+      could be '`anonymous-namespace'::Quat `anonymous-namespace'::MatrixRotation(const ik_pipeline::Mat34 &) noexcept'
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\ik_pipeline_reactions.hpp(257,19):
+      or       'saik::Quat ik_pipeline::MatrixRotation(const ik_pipeline::Mat34 &)' [found using argument-dependent lookup]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(98,24):
+      while trying to match the argument list '(_Ty)'
+          with
+          [
+              _Ty=ik_pipeline::Mat34
+          ]
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(171,34): error C2512: '`anonymous-namespace'::ReactionSlot': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(171,34):
+      Invalid aggregate initialization
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::LookAtSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::LookAtSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::SlopeLeanSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::SlopeLeanSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::StairPelvisDamping': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::StairPelvisDamping' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::CollisionFlinch': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::CollisionFlinch' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(181,27): error C2512: '`anonymous-namespace'::ReactionSlot': no appropriate default constructor available [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(181,27):
+      Invalid aggregate initialization
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::LookAtSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::LookAtSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::HandBraceSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::HandBraceSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::SlopeLeanSolver': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::SlopeLeanSolver' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::StairPelvisDamping': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::StairPelvisDamping' is declared 'explicit'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+          'saik::CollisionFlinch': no appropriate default constructor available
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(50,80):
+              Constructor for class 'saik::CollisionFlinch' is declared 'explicit'
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(320,108): error C2668: '`anonymous-namespace'::MatrixRotation': ambiguous call to overloaded function [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\remaster_anim.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(84,6):
+      could be '`anonymous-namespace'::Quat `anonymous-namespace'::MatrixRotation(const ik_pipeline::Mat34 &) noexcept'
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\ik_pipeline_reactions.hpp(257,19):
+      or       'saik::Quat ik_pipeline::MatrixRotation(const ik_pipeline::Mat34 &)' [found using argument-dependent lookup]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\anim-asi\src\dllmain.cpp(320,108):
+      while trying to match the argument list '(const ik_pipeline::Mat34)'
+  
+  test_reaction_providers.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_reaction_providers.exe
+  test_ik_pipeline_reactions.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_ik_pipeline_reactions.exe
+  test_reactions.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-Win32\Release\test_reactions.exe
+--- FAIL remaster/anim-asi/ci-msvc.sh
+
+=== remaster/entity-culling/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/entity-culling-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/entity-culling/CMakeLists.txt
+  dllmain.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\src\dllmain.cpp(1,9): error C2220: the following warning is treated as an error [D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-Win32\entity_culling_asi.vcxproj]
+D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-Win32\entity_culling_asi.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-Win32\entity_culling_asi.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+--- FAIL remaster/entity-culling/ci-msvc.sh
+
+=== remaster/ik/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/ik-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ik/CMakeLists.txt
+  test_saik.cpp
+  minmax_macro_guard.cpp
+  Generating Code...
+  test_saik.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ik-Win32\Release\test_saik.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ik/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/ik-Win32
+    Start 1: test_saik
+1/1 Test #1: test_saik ........................   Passed    0.76 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.79 sec
+--- PASS remaster/ik/ci-msvc.sh
+
+=== remaster/lodfix/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (3.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+  dllmain.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-Win32\remaster_lodfix.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-Win32\remaster_lodfix.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+     Creating library D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-Win32/Release/remaster_lodfix.lib and object D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-Win32/Release/remaster_lodfix.exp
+  remaster_lodfix.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-Win32\Release\remaster_lodfix.asi
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-Win32\test_lod_policy.vcxproj]
+  test_lod_policy.cpp
+  test_lod_policy.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-Win32\Release\test_lod_policy.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-Win32
+    Start 1: lod_policy_cpp
+1/1 Test #1: lod_policy_cpp ...................   Passed    0.01 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.02 sec
+--- PASS remaster/lodfix/ci-msvc.sh
+
+=== remaster/mm/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/mm-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-Win32\test_samm.vcxproj]
+  test_samm.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-Win32\test_review.vcxproj]
+  test_review.cpp
+  test_samm.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-Win32\Release\test_samm.exe
+  test_review.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-Win32\Release\test_review.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/mm-Win32
+    Start 1: test_samm
+1/2 Test #1: test_samm ........................   Passed    3.07 sec
+    Start 2: test_review
+2/2 Test #2: test_review ......................   Passed    0.29 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   3.36 sec
+--- PASS remaster/mm/ci-msvc.sh
+
+=== remaster/ragdoll/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (author) at C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:15 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Configuring done (5.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-Win32/_deps/jolt-src/Build/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-Win32\saragdoll_tests.vcxproj]
+  test_ragdoll.cpp
+  cmake_pch.cxx
+  AABBTreeBuilder.cpp
+  Color.cpp
+  Factory.cpp
+  IssueReporting.cpp
+  JobSystemSingleThreaded.cpp
+  JobSystemThreadPool.cpp
+  JobSystemWithBarrier.cpp
+  LinearCurve.cpp
+  Memory.cpp
+  Profiler.cpp
+  RTTI.cpp
+  Semaphore.cpp
+  StringTools.cpp
+  TickCounter.cpp
+  ConvexHullBuilder.cpp
+  ConvexHullBuilder2D.cpp
+  Indexify.cpp
+  OrientedBox.cpp
+  Vec3.cpp
+  SerializableObject.cpp
+  Body.cpp
+  BodyCreationSettings.cpp
+  BodyInterface.cpp
+  BodyManager.cpp
+  MassProperties.cpp
+  MotionProperties.cpp
+  saragdoll_tests.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-Win32\Release\saragdoll_tests.exe
+  Character.cpp
+  CharacterBase.cpp
+  CharacterVirtual.cpp
+  BroadPhase.cpp
+  BroadPhaseBruteForce.cpp
+  BroadPhaseQuadTree.cpp
+  QuadTree.cpp
+  CastConvexVsTriangles.cpp
+  CastSphereVsTriangles.cpp
+  CollideConvexVsTriangles.cpp
+  CollideSphereVsTriangles.cpp
+  CollisionDispatch.cpp
+  CollisionGroup.cpp
+  EstimateCollisionResponse.cpp
+  GroupFilter.cpp
+  GroupFilterTable.cpp
+  ManifoldBetweenTwoFaces.cpp
+  NarrowPhaseQuery.cpp
+  NarrowPhaseStats.cpp
+  PhysicsMaterial.cpp
+  PhysicsMaterialSimple.cpp
+  BoxShape.cpp
+  CapsuleShape.cpp
+  CompoundShape.cpp
+  ConvexHullShape.cpp
+  ConvexShape.cpp
+  CylinderShape.cpp
+  DecoratedShape.cpp
+  EmptyShape.cpp
+  HeightFieldShape.cpp
+  MeshShape.cpp
+  MutableCompoundShape.cpp
+  OffsetCenterOfMassShape.cpp
+  PlaneShape.cpp
+  RotatedTranslatedShape.cpp
+  ScaledShape.cpp
+  Shape.cpp
+  SphereShape.cpp
+  StaticCompoundShape.cpp
+  TaperedCapsuleShape.cpp
+  TaperedCylinderShape.cpp
+  TriangleShape.cpp
+  TransformedShape.cpp
+  ConeConstraint.cpp
+  Constraint.cpp
+  ConstraintManager.cpp
+  ContactConstraintManager.cpp
+  DistanceConstraint.cpp
+  FixedConstraint.cpp
+  GearConstraint.cpp
+  HingeConstraint.cpp
+  MotorSettings.cpp
+  PathConstraint.cpp
+  PathConstraintPath.cpp
+  PathConstraintPathHermite.cpp
+  PointConstraint.cpp
+  PulleyConstraint.cpp
+  RackAndPinionConstraint.cpp
+  SixDOFConstraint.cpp
+  SliderConstraint.cpp
+  SpringSettings.cpp
+  SwingTwistConstraint.cpp
+  TwoBodyConstraint.cpp
+  DeterminismLog.cpp
+  IslandBuilder.cpp
+  LargeIslandSplitter.cpp
+  PhysicsScene.cpp
+  PhysicsSystem.cpp
+  PhysicsUpdateContext.cpp
+  Ragdoll.cpp
+  SoftBodyCreationSettings.cpp
+  SoftBodyMotionProperties.cpp
+  SoftBodyShape.cpp
+  SoftBodySharedSettings.cpp
+  StateRecorderImpl.cpp
+  MotorcycleController.cpp
+  TrackedVehicleController.cpp
+  VehicleAntiRollBar.cpp
+  VehicleCollisionTester.cpp
+  VehicleConstraint.cpp
+  VehicleController.cpp
+  VehicleDifferential.cpp
+  VehicleEngine.cpp
+  VehicleTrack.cpp
+  VehicleTransmission.cpp
+  Wheel.cpp
+  WheeledVehicleController.cpp
+  RegisterTypes.cpp
+  DebugRenderer.cpp
+  DebugRendererPlayback.cpp
+  DebugRendererRecorder.cpp
+  DebugRendererSimple.cpp
+  SkeletalAnimation.cpp
+  Skeleton.cpp
+  SkeletonMapper.cpp
+  SkeletonPose.cpp
+  TriangleGrouperClosestCentroid.cpp
+  TriangleGrouperMorton.cpp
+  TriangleSplitter.cpp
+  TriangleSplitterBinning.cpp
+  TriangleSplitterFixedLeafSize.cpp
+  TriangleSplitterLongestAxis.cpp
+  TriangleSplitterMean.cpp
+  TriangleSplitterMorton.cpp
+  ObjectStream.cpp
+  ObjectStreamBinaryIn.cpp
+  ObjectStreamBinaryOut.cpp
+  ObjectStreamIn.cpp
+  ObjectStreamOut.cpp
+  ObjectStreamTextIn.cpp
+  ObjectStreamTextOut.cpp
+  TypeDeclarations.cpp
+  Jolt.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-Win32\_deps\jolt-build\Release\Jolt.lib
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-Win32\saragdoll_jolt_adapter_test.vcxproj]
+  test_jolt_adapter.cpp
+  saragdoll_jolt_adapter_test.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-Win32\Release\saragdoll_jolt_adapter_test.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-Win32
+    Start 1: saragdoll_tests
+1/2 Test #1: saragdoll_tests ..................   Passed    0.01 sec
+    Start 2: saragdoll_jolt_adapter_test
+2/2 Test #2: saragdoll_jolt_adapter_test ......   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.03 sec
+--- PASS remaster/ragdoll/ci-msvc.sh
+
+=== remaster/streaming/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Configuring done (3.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/streaming-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-Win32\test_windows_macros.vcxproj]
+  test_windows_macros.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-Win32\test_streaming.vcxproj]
+  test_streaming.cpp
+  test_windows_macros.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-Win32\Release\test_windows_macros.exe
+  test_streaming.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-Win32\Release\test_streaming.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/streaming-Win32
+    Start 1: streaming_unit
+1/2 Test #1: streaming_unit ...................Exit code 0xc0000409***Exception:   1.77 sec
+Assertion failed: DdsLayout::MipOffset(1U, 1U, (std::numeric_limits<std::uint32_t>::max)(), DdsLayout::Format::bc1) != (std::numeric_limits<std::size_t>::max)(), file D:\a\gtaRenderHook\gtaRenderHook\remaster\streaming\tests\test_streaming.cpp, line 357
+
+    Start 2: streaming_windows_macros
+2/2 Test #2: streaming_windows_macros .........   Passed    0.01 sec
+
+50% tests passed, 1 tests failed out of 2
+
+Total Test time (real) =   1.79 sec
+
+The following tests FAILED:
+	  1 - streaming_unit (Exit code 0xc0000409)
+Errors while running CTest
+--- FAIL remaster/streaming/ci-msvc.sh
+
+=== remaster/telemetry/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/telemetry-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/telemetry/CMakeLists.txt
+  dllmain.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-Win32\remaster_telemetry.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-Win32\remaster_telemetry.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137): error C2672: 'std::max': no matching overloaded function found [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-Win32\remaster_telemetry.vcxproj]
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(88,26):
+      could be '_Ty std::max(std::initializer_list<_Elem>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          '_Ty std::max(std::initializer_list<_Elem>)': expects 1 arguments - 2 provided
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(85,26):
+      or       '_Ty std::max(std::initializer_list<_Elem>,_Pr)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          '_Ty std::max(std::initializer_list<_Elem>,_Pr)': could not deduce template argument for 'std::initializer_list<_Elem>' from 'int'
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(77,6):
+      or       'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)': template parameter '_Ty' is ambiguous
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+              could be 'UINT'
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+              or       'int'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)': could not deduce template argument for 'const _Ty &' from 'UINT'
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(67,33):
+      or       'const _Ty &std::max(const _Ty &,const _Ty &,_Pr) noexcept(<expr>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &,_Pr) noexcept(<expr>)': expects 3 arguments - 2 provided
+  
+--- FAIL remaster/telemetry/ci-msvc.sh
+
+=== remaster/tools/samesh/ci-msvc.sh (Win32 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x86/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-Win32
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/tools/samesh/samesh/native/CMakeLists.txt
+  samesh_native.cpp
+     Creating library D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-Win32/Release/samesh_native.lib and object D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-Win32/Release/samesh_native.exp
+  samesh_native.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\samesh-native-Win32\Release\samesh_native.dll
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/tools/samesh/samesh/native/CMakeLists.txt
+--- PASS remaster/tools/samesh/ci-msvc.sh
+
+SOME MSVC CHECKS FAILED (Win32 Release)
