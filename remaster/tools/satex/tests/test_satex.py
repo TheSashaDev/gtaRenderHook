@@ -56,7 +56,7 @@ class TestValidation(unittest.TestCase):
 
 class TestManifest(unittest.TestCase):
  def test_manifest(self):
-  e=make_entry('TXD','Tex',{'albedo':'a.dds'});d={'version':1,'textures':{key('TXD','Tex'):e}};self.assertEqual(validate_manifest(d),[]);self.assertEqual(key('TXD','Tex'),'txd/tex')
+  e=make_entry('TXD','Tex',{'albedo':'a.dds'});d={'version':1,'textures':{key('TXD','Tex'):e}};self.assertEqual(validate_manifest(d),[]);self.assertEqual(key('TXD','Tex'),'txd/tex');self.assertEqual(key('','Tex'),'tex');self.assertEqual(validate_manifest({'version':1,'textures':{'tex':make_entry('','Tex',{'albedo':'a.dds'})}}),[])
 
 class TestIndependentBC7(unittest.TestCase):
  def test_independent_mode6_decoder_matches_encoder_and_builtin(self):
