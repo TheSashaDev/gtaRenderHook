@@ -1,3 +1,6 @@
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include "idle_hook.h"
 #include "gta_sa_internal_classes/CColorSet.h"
 #include "gta_sa_internal_classes/audioengine.h"
@@ -11,11 +14,26 @@
 #include "gta_sa_internal_classes/sprite2d.h"
 #include "gta_sa_internal_classes/timer.h"
 #include "renderloop.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <Engine/IRenderer.h>
 
 #include <common_headers.h>
 #include <injection_utils/InjectorHelpers.h>
 #include <render_client/render_client.h>
+
+
+namespace
+{
+float ClampWeatherUnit( float value )
+{
+    if ( !std::isfinite( value ) )
+        return 0.0f;
+    return (std::max)( 0.0f, (std::min)( 1.0f, value ) );
+}
+}
 
 // static RwRGBA gColourTop = *reinterpret_cast<RwRGBA *>( 0xB72CA0 );
 static HHOOK g_hImGuiHook;
@@ -118,6 +136,27 @@ void IdleHook::Idle( void *data )
         sky_state.mSunDir[1] = vec_to_sun_arr[current_tc_value].y;
         sky_state.mSunDir[2] = vec_to_sun_arr[current_tc_value].z;
         sky_state.mSunDir[3] = 1.0f;
+
+        auto &weather_state =
+            rh::rw::engine::gRenderClient->RenderState.WeatherState;
+        weather_state.version = rh::rw::engine::WeatherStateVersion;
+        weather_state.rain = ClampWeatherUnit(
+            *reinterpret_cast<const float *>( 0xC81324 ) );
+        weather_state.wetRoads = ClampWeatherUnit(
+            *reinterpret_cast<const float *>( 0xC81308 ) );
+        weather_state.interpolation = ClampWeatherUnit(
+            *reinterpret_cast<const float *>( 0xC8130C ) );
+        weather_state.oldWeatherType =
+            *reinterpret_cast<const int16_t *>( 0xC81320 );
+        weather_state.newWeatherType =
+            *reinterpret_cast<const int16_t *>( 0xC8131C );
+        weather_state.clockHours = *reinterpret_cast<const uint8_t *>( 0xB70153 );
+        weather_state.clockMinutes = *reinterpret_cast<const uint8_t *>( 0xB70152 );
+        weather_state.pad0 = 0U;
+        const auto milliseconds =
+            *reinterpret_cast<const uint32_t *>( 0xB7CB84 );
+        weather_state.timeSeconds =
+            static_cast<float>( milliseconds ) / 1000.0f;
 
         CRenderer::ConstructRenderList();
         CRenderer::PreRender();
