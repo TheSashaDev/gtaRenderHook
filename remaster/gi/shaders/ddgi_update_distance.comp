@@ -1,0 +1,16 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "ddgi_common.glsl"
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(binding=1,set=0,rgba32f) uniform image2D ddgi_samples;
+void DDGIWriteDist(uint cascade,ivec2 texel) {
+    uint side=DDGI_DISTANCE_SIDE; ivec2 local=texel%int(side);
+    if(local.x==0||local.y==0||local.x==int(side)-1||local.y==int(side)-1) return;
+    uint probe=DDGIProbeFromDistanceTexel(cascade,texel); uint globalProbe=probe+(cascade==0u?0u:DDGIProbeCount(0u)); uint rays=max(ddgi.frame_info.y,1u);
+    vec3 n=DdgiOctDecode((vec2(local)-vec2(1.0)+vec2(0.5))/float(DDGI_DISTANCE_INTERIOR_SIDE)); float sumW=0.0,mean=0.0,second=0.0;
+    for(uint r=0u;r<DDGI_RAYS_PER_PROBE;++r) { if(r>=rays) break; float d=max(imageLoad(ddgi_samples,ivec2(r,globalProbe)).a,0.0); vec3 wi=DDGIProbeRayDirection(r,ddgi.frame_info.x); float w=pow(max(dot(n,wi),0.0),DDGI_DISTANCE_EXPONENT); sumW+=w; mean+=w*d; second+=w*d*d; }
+    if(sumW>0.0) { mean/=sumW; second/=sumW; } else { mean=1000.0; second=1000000.0; }
+    ivec2 outTex=ivec2(DDGIAtlasCoord(cascade,probe,side,local)); vec4 old=cascade==0u?imageLoad(ddgi_dist0,outTex):imageLoad(ddgi_dist1,outTex); float h=ddgi.frame_info.z!=0u?0.0:DDGI_HYSTERESIS; vec4 value=mix(vec4(mean,second,0,1),old,h);
+    if(cascade==0u) imageStore(ddgi_dist0,outTex,value); else imageStore(ddgi_dist1,outTex,value);
+}
+void main() { ivec2 p=ivec2(gl_GlobalInvocationID.xy); DDGIWriteDist(0u,p); DDGIWriteDist(1u,p); }

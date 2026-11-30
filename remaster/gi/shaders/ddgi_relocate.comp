@@ -1,0 +1,14 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "ddgi_common.glsl"
+layout(local_size_x=64,local_size_y=1,local_size_z=1) in;
+float DDGIReadDistance(uint c,uint probe,vec3 direction) { ivec2 q=DDGIOctInteriorTexel(direction,DDGI_DISTANCE_INTERIOR_SIDE); ivec2 t=ivec2(DDGIAtlasCoord(c,probe,DDGI_DISTANCE_SIDE,q)); return (c==0u?imageLoad(ddgi_dist0,t):imageLoad(ddgi_dist1,t)).r; }
+void main() {
+    uint linear=gl_GlobalInvocationID.x; uint total=DDGIProbeCount(0u)+DDGIProbeCount(1u); if(linear>=total)return;
+    uint c=linear<DDGIProbeCount(0u)?0u:1u; uint probe=linear-(c==0u?0u:DDGIProbeCount(0u)); float spacing=c==0u?ddgi.origin_spacing0.w:ddgi.origin_spacing1.w;
+    const vec3 axes[6]=vec3[6](vec3(1,0,0),vec3(-1,0,0),vec3(0,1,0),vec3(0,-1,0),vec3(0,0,1),vec3(0,0,-1));
+    float best=1e30; vec3 away=vec3(0);
+    for(int i=0;i<6;++i) { float d=DDGIReadDistance(c,probe,axes[i]); if(d<best){best=d;away=-axes[i];} }
+    float amount=clamp(spacing*0.5-best*0.5,0.0,min(DDGI_PROBE_RELOCATION_MAX,spacing*0.5));
+    imageStore(ddgi_relocation,ivec2(linear,0),vec4(away*amount,1));
+}

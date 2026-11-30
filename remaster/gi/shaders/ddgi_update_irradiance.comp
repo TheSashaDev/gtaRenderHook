@@ -1,0 +1,18 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "ddgi_common.glsl"
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(binding=1,set=0,rgba32f) uniform image2D ddgi_samples;
+void DDGIWriteIrr(uint cascade,ivec2 texel) {
+    if(texel.x>=int(cascade==0u?256u:256u)||texel.y>=int(cascade==0u?2048u:2048u)) return;
+    uint side=DDGI_IRRADIANCE_SIDE; ivec2 local=texel%int(side);
+    if(local.x==0||local.y==0||local.x==int(side)-1||local.y==int(side)-1) return;
+    uint probe=DDGIProbeFromIrrTexel(cascade,texel); uint globalProbe=probe+(cascade==0u?0u:DDGIProbeCount(0u));
+    ivec2 q=local; vec3 n=DdgiOctDecode((vec2(q)-vec2(1.0)+vec2(0.5))/float(DDGI_IRRADIANCE_INTERIOR_SIDE));
+    uint rays=max(ddgi.frame_info.y,1u); vec3 sum=vec3(0.0);
+    for(uint r=0u;r<DDGI_RAYS_PER_PROBE;++r) { if(r>=rays) break; vec4 smp=imageLoad(ddgi_samples,ivec2(r,globalProbe)); vec3 wi=DDGIProbeRayDirection(r,ddgi.frame_info.x); sum+=smp.rgb*max(dot(n,wi),0.0); }
+    vec3 value=sum*(2.0*DDGI_PI/float(rays)); ivec2 outTex=ivec2(DDGIAtlasCoord(cascade,probe,side,local));
+    vec3 old=cascade==0u?imageLoad(ddgi_irr0,outTex).rgb:imageLoad(ddgi_irr1,outTex).rgb; float h=ddgi.frame_info.z!=0u?0.0:DDGI_HYSTERESIS; value=mix(value,old,h);
+    if(cascade==0u) imageStore(ddgi_irr0,outTex,vec4(max(value,vec3(0.0)),1)); else imageStore(ddgi_irr1,outTex,vec4(max(value,vec3(0.0)),1));
+}
+void main() { ivec2 p=ivec2(gl_GlobalInvocationID.xy); DDGIWriteIrr(0u,p); DDGIWriteIrr(1u,p); }
