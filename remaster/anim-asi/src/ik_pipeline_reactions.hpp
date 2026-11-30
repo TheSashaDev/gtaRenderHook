@@ -47,6 +47,55 @@ struct ReactionRayCache {
     float lastTrace = -1.0e30f;
 };
 
+struct ReactionRayBudget {
+    std::uint64_t frame = 0U;
+    std::uint32_t used = 0U;
+    std::uint32_t limit = 8U;
+    void Begin(std::uint64_t frameNumber, std::uint32_t newLimit) noexcept {
+        if (frame != frameNumber) { frame = frameNumber; used = 0U; }
+        limit = newLimit;
+    }
+    bool Reserve() noexcept {
+        if (used >= limit) return false;
+        ++used;
+        return true;
+    }
+};
+
+struct HealthFlinchState {
+    void* key = nullptr;
+    void* identity = nullptr;
+    float previousHealth = 0.0f;
+    float lastEvent = -1.0e30f;
+    bool initialized = false;
+};
+
+struct HealthFlinchPoll {
+    bool triggered = false;
+    saik::FlinchEvent event{};
+};
+
+inline HealthFlinchPoll PollHealthFlinch(HealthFlinchState& state, void* key, void* identity,
+                                         float health, float now, float threshold = 0.01f,
+                                         float debounce = 0.10f, Vec3 direction = Vec3{},
+                                         void* source = nullptr) noexcept {
+    HealthFlinchPoll out;
+    if (key == nullptr || !std::isfinite(health) || !std::isfinite(now)) return out;
+    if (state.key != key || state.identity != identity || !state.initialized || health > state.previousHealth + 0.01f) {
+        state = HealthFlinchState{key, identity, health, -1.0e30f, true};
+        return out;
+    }
+    const float loss = state.previousHealth - health;
+    state.previousHealth = health;
+    if (!std::isfinite(loss) || !(loss > threshold) || now - state.lastEvent < debounce) return out;
+    state.lastEvent = now;
+    out.triggered = true;
+    // No verified direction vector is required: source is retained for future
+    // diagnostics, while the neutral impulse keeps the flinch deterministic.
+    out.event = saik::FlinchEvent{saik::IsFinite(direction) ? direction : Vec3{}, true, source};
+    return out;
+}
+
 // One horizontal ray per side, at most 30 Hz. The existing foot rays remain
 // the source for slope and surface data; no extra vertical rays are needed.
 inline ReactionRayPlan PlanReactionWallRays(const Mat34& leftHand, const Mat34& rightHand, const Vec3& up,
