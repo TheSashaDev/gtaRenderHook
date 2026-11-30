@@ -1,0 +1,30 @@
+{
+  "Engine": {
+    "IsWindowed": false,
+    "SharedMemorySizeMB": 32,
+    "RenderingAPI": 0,
+    "RendererWidth": 1920,
+    "RendererHeight": 1080,
+    "RendererMode": 2,
+    "TAAEnabled": false,
+    "DDGIEnabled": false,
+    "SeamDecalsEnabled": false,
+    "PostFXEnabled": false,
+    "AutoExposureEnabled": false,
+    "BloomEnabled": false,
+    "ColorGradingEnabled": false,
+    "FilmEffectsEnabled": false,
+    "ExposureCompensationEV": -1.5,
+    "ExposureAdaptationUp": 1.5,
+    "ExposureAdaptationDown": 3.0,
+    "BloomIntensity": 0.08,
+    "LUTStrength": 1.0,
+    "Tonemapper": 0,
+    "FilmGrain": 0.0,
+    "Vignette": 0.0,
+    "ChromaticAberration": 0.0,
+    "AtmosphereEnabled": false,
+    "WetnessEnabled": false,
+    "RasterLightingEnabled": false
+  }
+}
