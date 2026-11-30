@@ -1,0 +1,74 @@
+#version 460
+#extension GL_EXT_scalar_block_layout : enable
+#extension GL_GOOGLE_include_directive : enable
+
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+layout(std430, binding = 0, set = 0) readonly buffer HistogramBins { uint bins[256]; } histogram;
+layout(std430, binding = 1, set = 0) buffer ExposureState { float ev; uint initialized; } exposure;
+layout(std140, binding = 2, set = 0) uniform ExposureParams
+{
+    float minLog2;
+    float maxLog2;
+    float lowPercentile;
+    float highPercentile;
+    float minEV;
+    float maxEV;
+    float compensationEV;
+    float adaptationUp;
+    float adaptationDown;
+    float middleGray;
+    float deltaSeconds;
+    float cameraEV100;
+    uint useEV100;
+} exposure_params;
+
+void main()
+{
+    uint total = 0u;
+    for (uint index = 0u; index < 256u; ++index)
+        total += histogram.bins[index];
+    if (total == 0u)
+        return;
+    uint lowCount = uint(float(total) * clamp(exposure_params.lowPercentile, 0.0, 1.0));
+    uint highCount = uint(float(total) * clamp(exposure_params.highPercentile, 0.0, 1.0));
+    if (highCount < lowCount)
+    {
+        uint swapValue = highCount;
+        highCount = lowCount;
+        lowCount = swapValue;
+    }
+    float sumLog2 = 0.0;
+    float accepted = 0.0;
+    uint cursor = 0u;
+    float step = (exposure_params.maxLog2 - exposure_params.minLog2) / 255.0;
+    for (uint index = 0u; index < 256u; ++index)
+    {
+        uint nextCursor = cursor + histogram.bins[index];
+        uint start = max(cursor, lowCount);
+        uint finish = min(nextCursor, highCount);
+        if (finish > start)
+        {
+            float count = float(finish - start);
+            sumLog2 += count * (exposure_params.minLog2 + float(index) * step);
+            accepted += count;
+        }
+        cursor = nextCursor;
+    }
+    float averageLog2 = sumLog2 / max(accepted, 1.0);
+    float target = log2(max(exposure_params.middleGray, 1.0e-6)) - averageLog2 +
+                   exposure_params.compensationEV;
+    if (exposure_params.useEV100 != 0u)
+        target -= exposure_params.cameraEV100;
+    target = clamp(target, exposure_params.minEV, exposure_params.maxEV);
+    if (exposure.initialized == 0u)
+    {
+        exposure.ev = target;
+        exposure.initialized = 1u;
+        return;
+    }
+    float speed = target > exposure.ev ? exposure_params.adaptationUp :
+                                         exposure_params.adaptationDown;
+    float alpha = 1.0 - exp(-max(speed, 0.0) * max(exposure_params.deltaSeconds, 0.0));
+    exposure.ev = clamp(mix(exposure.ev, target, clamp(alpha, 0.0, 1.0)),
+                        exposure_params.minEV, exposure_params.maxEV);
+}

@@ -3,7 +3,8 @@
 #extension GL_EXT_scalar_block_layout : require
 #extension GL_EXT_shader_16bit_storage : require
 #extension GL_EXT_nonuniform_qualifier : enable
-#extension GL_GOOGLE_include_directive : enable
+#extension GL_GOOGLE_include_directive : require
+#include "../../pbr/brdf.glsl"
 #include "raycommon.glsl"
 
 layout(location = 0) rayPayloadInEXT PrimRaysPayload pay_load;
@@ -49,7 +50,7 @@ void main()
 
     const vec3 barycentrics = vec3(1.0 - attribs.x - attribs.y, attribs.x, attribs.y);
 
-    vec4 color = unpackUnorm4x8(v0.color) * barycentrics.x +
+    vec4 color = decodeVertexColor(unpackUnorm4x8(v0.color)) * barycentrics.x +
     unpackUnorm4x8(v1.color) * barycentrics.y +
     unpackUnorm4x8(v2.color) * barycentrics.z;
 
@@ -82,16 +83,12 @@ void main()
     world_pos_current.xy = world_pos_current.xy/world_pos_current.w * 0.5 + 0.5;
     world_pos_prev.xy = world_pos_prev.xy/world_pos_prev.w * 0.5 + 0.5;
     pay_load.motionVectors  = vec4(world_pos_current.xy - world_pos_prev.xy, 0, 0);
-    pay_load.materialParams = vec4(1.0f, material.specular, 0.0f,(v0.emission + v1.emission + v2.emission)/3);
-    if (material.spec_id >= 0){
-        vec4 spec_color = texture(sampler2D(textures[material.spec_id], baseSampler), tc);
-        pay_load.materialParams = spec_color;
-        pay_load.materialParams.a *= (v0.emission + v1.emission + v2.emission)/3;
-    }
-    if (material.txd_id >= 0) {
-        vec4 tex_color = texture(sampler2D(textures[material.txd_id], baseSampler), tc);
-        pay_load.albedo = tex_color * unpackUnorm4x8(material.color);
-    }
+    vec4 legacy_color = decodeVertexColor(unpackUnorm4x8( floatBitsToUint( material.extras.w ) ));
+    vec4 orm = material.orm_tex >= 0 ? texture( sampler2D( textures[material.orm_tex], baseSampler ), tc ) : vec4( material.factors.z, material.factors.x, material.factors.y, 1.0 );
+    if ( material.orm_tex < 0 && material.spec_tex >= 0 ) orm.g = texture( sampler2D( textures[material.spec_tex], baseSampler ), tc ).r;
+    pay_load.materialParams = vec4( orm.r, orm.g, orm.b, (v0.emission + v1.emission + v2.emission)/3 );
+    if ( material.albedo_tex >= 0 )
+        pay_load.albedo = decodeColorTexture(texture( sampler2D( textures[material.albedo_tex], baseSampler ), tc )) * legacy_color;
     else
-        pay_load.albedo = vec4(unpackUnorm4x8(material.color));
+        pay_load.albedo = legacy_color;
 }

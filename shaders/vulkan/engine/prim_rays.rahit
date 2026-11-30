@@ -4,6 +4,7 @@
 #extension GL_EXT_shader_16bit_storage : require
 #extension GL_EXT_nonuniform_qualifier : enable
 #extension GL_GOOGLE_include_directive : enable
+#include "../../pbr/brdf.glsl"
 #include "raycommon.glsl"
 
 layout(location = 0) rayPayloadInEXT PrimRaysPayload prd;
@@ -40,16 +41,17 @@ void main()
 
     // Transforming the normal to world space
     normal = normalize(vec3(scnDesc.i[gl_InstanceID].transfoIT * vec4(normal, 0.0)));
-    vec4 color = unpackUnorm4x8(v0.color) * barycentrics.x + unpackUnorm4x8(v1.color)  * barycentrics.y + unpackUnorm4x8(v2.color) * barycentrics.z;
+    vec4 color = decodeVertexColor(unpackUnorm4x8(v0.color)) * barycentrics.x + decodeVertexColor(unpackUnorm4x8(v1.color)) * barycentrics.y + decodeVertexColor(unpackUnorm4x8(v2.color)) * barycentrics.z;
     vec3 up = vec3(0, 0, 1);
 
     MaterialDesc material = matDesc.i[scnDesc.i[gl_InstanceID].txtOffset + v0.material];
 
     vec2 tc = v0.uv.xy * barycentrics.x + v1.uv.xy * barycentrics.y + v2.uv.xy * barycentrics.z;
-    vec4 res_color = color * unpackUnorm4x8(material.color);
+    vec4 legacy_color = decodeVertexColor(unpackUnorm4x8(floatBitsToUint(material.extras.w)));
+    vec4 res_color = color * legacy_color;
 
-    if (material.txd_id >= 0) {
-        vec4 tex_color =texture(sampler2D(textures[material.txd_id], baseSampler), tc) * res_color;
+    if (material.albedo_tex >= 0) {
+        vec4 tex_color = decodeColorTexture(texture(sampler2D(textures[material.albedo_tex], baseSampler), tc)) * res_color;
         if (tex_color.a < 0.9 && tex_color.a * prd.materialParams.a < 0.3)
         ignoreIntersectionEXT;
     }
