@@ -27,7 +27,6 @@ class SahlodTests(unittest.TestCase):
         x=append_hlod_instances(t,[{'model_id':18000,'model':'h','position':(0,0,0)}],{0:2})
         self.assertIn('1, hd, 0, 0,0,0, 0,0,0,1, 2',x); self.assertIn('18000, h,',x)
 
-if __name__=='__main__': unittest.main()
 
 class BinaryIplTests(unittest.TestCase):
     def fixture(self):
@@ -80,3 +79,5 @@ class VisibilityPolicyTests(unittest.TestCase):
     def test_multi_child_hlod_is_refused(self):
         from sahlod.core import validate_hlod_children
         with self.assertRaises(ValueError): validate_hlod_children(2)
+
+if __name__=='__main__': unittest.main()
