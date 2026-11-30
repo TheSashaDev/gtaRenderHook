@@ -1,0 +1,499 @@
+cmake version 4.5.0
+
+=== remaster/anim-asi/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (13.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/anim-asi-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_ik_pipeline_reactions.vcxproj]
+  test_ik_pipeline_reactions.cpp
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_reaction_providers.vcxproj]
+  test_reaction_providers.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_mm_controller.vcxproj]
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_integrated_pipeline.vcxproj]
+  test_mm_controller.cpp
+  test_integrated_pipeline.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_pose_space.vcxproj]
+  test_pose_space.cpp
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+  test_pose_space.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_pose_space.exe
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\test_reactions.vcxproj]
+  test_reactions.cpp
+  test_ik_pipeline_reactions.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_ik_pipeline_reactions.exe
+  test_integrated_pipeline.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_integrated_pipeline.exe
+  test_mm_controller.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_mm_controller.exe
+  test_reaction_providers.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_reaction_providers.exe
+  test_reactions.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\anim-asi-x64\Release\test_reactions.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/anim-asi/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/anim-asi-x64
+    Start 1: test_mm_controller
+1/6 Test #1: test_mm_controller ...............   Passed    0.02 sec
+    Start 2: test_pose_space
+2/6 Test #2: test_pose_space ..................   Passed    0.01 sec
+    Start 3: test_reactions
+3/6 Test #3: test_reactions ...................   Passed    0.01 sec
+    Start 4: test_ik_pipeline_reactions
+4/6 Test #4: test_ik_pipeline_reactions .......   Passed    0.01 sec
+    Start 5: test_integrated_pipeline
+5/6 Test #5: test_integrated_pipeline .........   Passed    0.01 sec
+    Start 6: test_reaction_providers
+6/6 Test #6: test_reaction_providers ..........   Passed    0.01 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   0.14 sec
+--- PASS remaster/anim-asi/ci-msvc.sh
+
+=== remaster/entity-culling/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- x64 selected: portable tests only; plugin target is Win32-only
+-- Configuring done (1.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/entity-culling-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/entity-culling/CMakeLists.txt
+  test_adapter.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\tests\test_adapter.cpp(21,54): error C2220: the following warning is treated as an error [D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-x64\entity_culling_adapter_tests.vcxproj]
+D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\tests\test_adapter.cpp(21,54): warning C4100: 'predicate': unreferenced parameter [D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-x64\entity_culling_adapter_tests.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\tests\test_adapter.cpp(21,54):
+      the template instantiation context (the oldest one first) is
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\entity-culling\tests\test_adapter.cpp(22,5):
+          see reference to function template instantiation or specialization 'void TestFields::<lambda_1>::operator ()<uint8_t,TestFields::<lambda_2>>(unsigned __int64,_T1,_T2) const' being compiled
+          with
+          [
+              _T1=uint8_t,
+              _T2=TestFields::<lambda_2>
+          ]
+  
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/entity-culling/CMakeLists.txt
+  test_culling.cpp
+  entity_culling_tests.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\entity-culling-x64\Release\entity_culling_tests.exe
+--- FAIL remaster/entity-culling/ci-msvc.sh
+
+=== remaster/ik/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/ik-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ik/CMakeLists.txt
+  test_saik.cpp
+  minmax_macro_guard.cpp
+  Generating Code...
+  test_saik.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ik-x64\Release\test_saik.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ik/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/ik-x64
+    Start 1: test_saik
+1/1 Test #1: test_saik ........................   Passed    0.30 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.30 sec
+--- PASS remaster/ik/ci-msvc.sh
+
+=== remaster/lodfix/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (4.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+  dllmain.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-x64\remaster_lodfix.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-x64\remaster_lodfix.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\lodfix\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+     Creating library D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-x64/Release/remaster_lodfix.lib and object D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-x64/Release/remaster_lodfix.exp
+  remaster_lodfix.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-x64\Release\remaster_lodfix.asi
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-x64\test_lod_policy.vcxproj]
+  test_lod_policy.cpp
+  test_lod_policy.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\lodfix-x64\Release\test_lod_policy.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/lodfix/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/lodfix-x64
+    Start 1: lod_policy_cpp
+1/1 Test #1: lod_policy_cpp ...................   Passed    0.01 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.01 sec
+--- PASS remaster/lodfix/ci-msvc.sh
+
+=== remaster/mm/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/mm-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-x64\test_samm.vcxproj]
+  test_samm.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-x64\test_review.vcxproj]
+  test_review.cpp
+  test_samm.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-x64\Release\test_samm.exe
+  test_review.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\mm-x64\Release\test_review.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/mm/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/mm-x64
+    Start 1: test_samm
+1/2 Test #1: test_samm ........................   Passed    1.10 sec
+    Start 2: test_review
+2/2 Test #2: test_review ......................   Passed    0.12 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.22 sec
+--- PASS remaster/mm/ci-msvc.sh
+
+=== remaster/ragdoll/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (author) at C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:15 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Configuring done (7.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-x64/_deps/jolt-src/Build/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-x64\saragdoll_tests.vcxproj]
+  test_ragdoll.cpp
+  cmake_pch.cxx
+  AABBTreeBuilder.cpp
+  Color.cpp
+  Factory.cpp
+  IssueReporting.cpp
+  JobSystemSingleThreaded.cpp
+  JobSystemThreadPool.cpp
+  JobSystemWithBarrier.cpp
+  LinearCurve.cpp
+  Memory.cpp
+  Profiler.cpp
+  RTTI.cpp
+  Semaphore.cpp
+  StringTools.cpp
+  TickCounter.cpp
+  ConvexHullBuilder.cpp
+  ConvexHullBuilder2D.cpp
+  Indexify.cpp
+  OrientedBox.cpp
+  Vec3.cpp
+  SerializableObject.cpp
+  Body.cpp
+  BodyCreationSettings.cpp
+  BodyInterface.cpp
+  BodyManager.cpp
+  saragdoll_tests.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-x64\Release\saragdoll_tests.exe
+  MassProperties.cpp
+  MotionProperties.cpp
+  Character.cpp
+  CharacterBase.cpp
+  CharacterVirtual.cpp
+  BroadPhase.cpp
+  BroadPhaseBruteForce.cpp
+  BroadPhaseQuadTree.cpp
+  QuadTree.cpp
+  CastConvexVsTriangles.cpp
+  CastSphereVsTriangles.cpp
+  CollideConvexVsTriangles.cpp
+  CollideSphereVsTriangles.cpp
+  CollisionDispatch.cpp
+  CollisionGroup.cpp
+  EstimateCollisionResponse.cpp
+  GroupFilter.cpp
+  GroupFilterTable.cpp
+  ManifoldBetweenTwoFaces.cpp
+  NarrowPhaseQuery.cpp
+  NarrowPhaseStats.cpp
+  PhysicsMaterial.cpp
+  PhysicsMaterialSimple.cpp
+  BoxShape.cpp
+  CapsuleShape.cpp
+  CompoundShape.cpp
+  ConvexHullShape.cpp
+  ConvexShape.cpp
+  CylinderShape.cpp
+  DecoratedShape.cpp
+  EmptyShape.cpp
+  HeightFieldShape.cpp
+  MeshShape.cpp
+  MutableCompoundShape.cpp
+  OffsetCenterOfMassShape.cpp
+  PlaneShape.cpp
+  RotatedTranslatedShape.cpp
+  ScaledShape.cpp
+  Shape.cpp
+  SphereShape.cpp
+  StaticCompoundShape.cpp
+  TaperedCapsuleShape.cpp
+  TaperedCylinderShape.cpp
+  TriangleShape.cpp
+  TransformedShape.cpp
+  ConeConstraint.cpp
+  Constraint.cpp
+  ConstraintManager.cpp
+  ContactConstraintManager.cpp
+  DistanceConstraint.cpp
+  FixedConstraint.cpp
+  GearConstraint.cpp
+  HingeConstraint.cpp
+  MotorSettings.cpp
+  PathConstraint.cpp
+  PathConstraintPath.cpp
+  PathConstraintPathHermite.cpp
+  PointConstraint.cpp
+  PulleyConstraint.cpp
+  RackAndPinionConstraint.cpp
+  SixDOFConstraint.cpp
+  SliderConstraint.cpp
+  SpringSettings.cpp
+  SwingTwistConstraint.cpp
+  TwoBodyConstraint.cpp
+  DeterminismLog.cpp
+  IslandBuilder.cpp
+  LargeIslandSplitter.cpp
+  PhysicsScene.cpp
+  PhysicsSystem.cpp
+  PhysicsUpdateContext.cpp
+  Ragdoll.cpp
+  SoftBodyCreationSettings.cpp
+  SoftBodyMotionProperties.cpp
+  SoftBodyShape.cpp
+  SoftBodySharedSettings.cpp
+  StateRecorderImpl.cpp
+  MotorcycleController.cpp
+  TrackedVehicleController.cpp
+  VehicleAntiRollBar.cpp
+  VehicleCollisionTester.cpp
+  VehicleConstraint.cpp
+  VehicleController.cpp
+  VehicleDifferential.cpp
+  VehicleEngine.cpp
+  VehicleTrack.cpp
+  VehicleTransmission.cpp
+  Wheel.cpp
+  WheeledVehicleController.cpp
+  RegisterTypes.cpp
+  DebugRenderer.cpp
+  DebugRendererPlayback.cpp
+  DebugRendererRecorder.cpp
+  DebugRendererSimple.cpp
+  SkeletalAnimation.cpp
+  Skeleton.cpp
+  SkeletonMapper.cpp
+  SkeletonPose.cpp
+  TriangleGrouperClosestCentroid.cpp
+  TriangleGrouperMorton.cpp
+  TriangleSplitter.cpp
+  TriangleSplitterBinning.cpp
+  TriangleSplitterFixedLeafSize.cpp
+  TriangleSplitterLongestAxis.cpp
+  TriangleSplitterMean.cpp
+  TriangleSplitterMorton.cpp
+  ObjectStream.cpp
+  ObjectStreamBinaryIn.cpp
+  ObjectStreamBinaryOut.cpp
+  ObjectStreamIn.cpp
+  ObjectStreamOut.cpp
+  ObjectStreamTextIn.cpp
+  ObjectStreamTextOut.cpp
+  TypeDeclarations.cpp
+  Jolt.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-x64\_deps\jolt-build\Release\Jolt.lib
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-x64\saragdoll_jolt_adapter_test.vcxproj]
+  test_jolt_adapter.cpp
+  saragdoll_jolt_adapter_test.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\ragdoll-x64\Release\saragdoll_jolt_adapter_test.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/ragdoll/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/ragdoll-x64
+    Start 1: saragdoll_tests
+1/2 Test #1: saragdoll_tests ..................   Passed    0.01 sec
+    Start 2: saragdoll_jolt_adapter_test
+2/2 Test #2: saragdoll_jolt_adapter_test ......   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.03 sec
+--- PASS remaster/ragdoll/ci-msvc.sh
+
+=== remaster/streaming/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Configuring done (3.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/streaming-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-x64\test_streaming.vcxproj]
+  test_streaming.cpp
+cl : command line  warning D9025: overriding '/DNDEBUG' with '/UNDEBUG' [D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-x64\test_windows_macros.vcxproj]
+  test_windows_macros.cpp
+  test_windows_macros.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-x64\Release\test_windows_macros.exe
+  test_streaming.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\streaming-x64\Release\test_streaming.exe
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/streaming/CMakeLists.txt
+Test project D:/a/gtaRenderHook/gtaRenderHook/build/ci/streaming-x64
+    Start 1: streaming_unit
+1/2 Test #1: streaming_unit ...................   Passed    0.08 sec
+    Start 2: streaming_windows_macros
+2/2 Test #2: streaming_windows_macros .........   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.10 sec
+--- PASS remaster/streaming/ci-msvc.sh
+
+=== remaster/telemetry/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/telemetry-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/telemetry/CMakeLists.txt
+  dllmain.cpp
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(1,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-x64\remaster_telemetry.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(1,9):
+      'WIN32_LEAN_AND_MEAN' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(2,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-x64\remaster_telemetry.vcxproj]
+      D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(2,9):
+      'NOMINMAX' previously declared on the command line
+  
+D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137): error C2672: 'std::max': no matching overloaded function found [D:\a\gtaRenderHook\gtaRenderHook\build\ci\telemetry-x64\remaster_telemetry.vcxproj]
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(88,26):
+      could be '_Ty std::max(std::initializer_list<_Elem>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          '_Ty std::max(std::initializer_list<_Elem>)': expects 1 arguments - 2 provided
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(85,26):
+      or       '_Ty std::max(std::initializer_list<_Elem>,_Pr)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          '_Ty std::max(std::initializer_list<_Elem>,_Pr)': could not deduce template argument for 'std::initializer_list<_Elem>' from 'int'
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(77,6):
+      or       'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)': template parameter '_Ty' is ambiguous
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+              could be 'UINT'
+              D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+              or       'int'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &) noexcept(<expr>)': could not deduce template argument for 'const _Ty &' from 'UINT'
+      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(67,33):
+      or       'const _Ty &std::max(const _Ty &,const _Ty &,_Pr) noexcept(<expr>)'
+          D:\a\gtaRenderHook\gtaRenderHook\remaster\telemetry\src\dllmain.cpp(70,137):
+          'const _Ty &std::max(const _Ty &,const _Ty &,_Pr) noexcept(<expr>)': expects 3 arguments - 2 provided
+  
+--- FAIL remaster/telemetry/ci-msvc.sh
+
+=== remaster/tools/samesh/ci-msvc.sh (x64 Release) ===
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-x64
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/tools/samesh/samesh/native/CMakeLists.txt
+  samesh_native.cpp
+     Creating library D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-x64/Release/samesh_native.lib and object D:/a/gtaRenderHook/gtaRenderHook/build/ci/samesh-native-x64/Release/samesh_native.exp
+  samesh_native.vcxproj -> D:\a\gtaRenderHook\gtaRenderHook\build\ci\samesh-native-x64\Release\samesh_native.dll
+  Building Custom Rule D:/a/gtaRenderHook/gtaRenderHook/remaster/tools/samesh/samesh/native/CMakeLists.txt
+--- PASS remaster/tools/samesh/ci-msvc.sh
+
+SOME MSVC CHECKS FAILED (x64 Release)
