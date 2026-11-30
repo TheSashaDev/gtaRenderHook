@@ -1,0 +1,29 @@
+=== configure x64 ===
+-- The C compiler identification is MSVC 19.52.37029.0
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Vulkan: D:/a/gtaRenderHook/gtaRenderHook/vcpkg/installed/x64-windows-static/lib/vulkan-1.lib (found version "1.4.341") found components: glslc glslangValidator
+-- Found nlohmann_json: D:/a/gtaRenderHook/gtaRenderHook/vcpkg/installed/x64-windows-static/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.12.0")
+-- Configuring done (8.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/gtaRenderHook/gtaRenderHook/build/x64
+=== build x64 render driver ===
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+Some command line switches were read from this response file:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\Bin\amd64\MSBuild.rsp
+MSBUILD : error MSB1008: Only one project can be specified.
+    Full command line: '"C:/Program Files/Microsoft Visual Studio/18/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" gta_sa_render_hook/render_driver/gta_sa_render_driver.vcxproj /p:Configuration=RelWithDebInfo /p:Platform=x64 /p:VisualStudioVersion=18.0 /m /v:m p:TreatWarningsAsErrors=false'
+  Switches appended by response files:
+'' came from 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\Bin\amd64\MSBuild.rsp'
+Switch: p:TreatWarningsAsErrors=false
+
+For switch syntax, type "MSBuild -help"
