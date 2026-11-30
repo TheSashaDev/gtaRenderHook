@@ -1,0 +1,74 @@
+=== setup ===
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Glslang Version: 11:15.1.0
+Python 3.12.3
+
+=== remaster/anim-asi/ci-linux.sh ===
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+reaction tests passed
+reaction tests passed
+adapter reaction tests passed
+adapter reaction tests passed
+integrated pipeline tests passed
+integrated pipeline tests passed
+reaction provider tests passed
+reaction provider tests passed
+--- PASS remaster/anim-asi/ci-linux.sh
+
+=== remaster/atmosphere/ci-linux.sh ===
+atmosphere tests: PASS
+phase rayleigh=1 HG=0.99986 dual=0.99988
+atmosphere tests: PASS
+phase rayleigh=1 HG=0.99986 dual=0.99988
+GLSL smoke preflight: PASS (8 entry points)
+atmosphere: OK
+--- PASS remaster/atmosphere/ci-linux.sh
+
+=== remaster/entity-culling/ci-linux.sh ===
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+entity culling tests passed
+adapter offset tests passed
+entity culling tests passed
+--- PASS remaster/entity-culling/ci-linux.sh
+
+=== remaster/feature-guard/ci-linux.sh ===
+--- PASS remaster/feature-guard/ci-linux.sh
+
+=== remaster/gi/ci-linux.sh ===
+DDGI CPU reference tests passed
+DDGI CPU reference tests passed
+../../shaders/vulkan/engine/ddgi/ddgi_probe_trace.rgen
+../../shaders/vulkan/engine/ddgi/ddgi_probe_trace.rmiss
+../../shaders/vulkan/engine/ddgi/ddgi_probe_trace.rchit
+../../shaders/vulkan/engine/ddgi/ddgi_probe_trace.rahit
+ERROR: ../../shaders/vulkan/engine/ddgi/ddgi_probe_trace.rahit:21: '' :  syntax error, unexpected LEFT_PAREN, expecting SEMICOLON
+ERROR: 1 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
+--- FAIL remaster/gi/ci-linux.sh
+
+=== remaster/gpucull/ci-linux.sh ===
+conservativeness: scenes=240 false_negatives=0 visible=499 culled=18701 cull_rate=0.97401
+two_phase: visible=15 truth=5 camera_move=pass
+gpucull tests: PASS
+conservativeness: scenes=240 false_negatives=0 visible=499 culled=18701 cull_rate=0.97401
+two_phase: visible=15 truth=5 camera_move=pass
+gpucull tests: PASS
+GLSL smoke preflight: PASS (2 entry points)
+gpucull: OK
+--- PASS remaster/gpucull/ci-linux.sh
+
+=== remaster/ik/ci-linux.sh ===
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0
+saik tests: 608191 checks, 0 failures
+saik tests: 608212 checks, 0 failures
