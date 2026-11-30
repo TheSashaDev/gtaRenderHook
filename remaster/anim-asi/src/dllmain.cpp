@@ -34,6 +34,10 @@ struct ReactionConfig {
     float stairDampingStrength = 1.0f;
     float flinchStrength = 1.0f;
     float gaitStrength = 1.0f;
+    unsigned wallRayBudget = 8U;
+    float wallRayRateHz = 30.0f;
+    float wallRayLength = 0.80f;
+    float wallMaxDistance = 30.0f;
 };
 struct Config { bool mmEnable=true; bool ikEnable=true; bool debug=false; char database[MAX_PATH]{}; mm_controller::Settings mm{}; ik_pipeline::PipelineSettings ik{}; ReactionConfig reactions{}; };
 Config g_config; RuntimeApi g_api; ik_hook::Trampoline g_hook; HMODULE g_self=nullptr; HANDLE g_mutex=nullptr; FILE* g_log=nullptr;
@@ -42,8 +46,12 @@ samm::Skeleton g_skeleton; std::vector<samm::Clip> g_clips; samm::Database g_dat
 // Reviewed separately; this is deliberately a clean, post-IK callback slot.
 using ReactionCallback=void(*)(CEntity*, ik_pipeline::Mat34*, std::int32_t, const ik_pipeline::Result*) noexcept;
 ReactionCallback g_reactions=nullptr;
-struct ReactionSlot { void* key=nullptr; void* identity=nullptr; ik_pipeline::ReactionState state{}; float lastSeen=-1.0e30f; };
+struct ReactionSlot {
+    void* key=nullptr; void* identity=nullptr; ik_pipeline::ReactionState state{};
+    ik_pipeline::HealthFlinchState health{}; float lastSeen=-1.0e30f;
+};
 std::array<ReactionSlot,256> g_reactionSlots{};
+ik_pipeline::ReactionRayBudget g_wallBudget{};
 bool AnyReactionEnabled() noexcept;
 void RunReactions(CEntity*, ik_pipeline::Mat34*, std::int32_t, const ik_pipeline::Result*) noexcept;
 
@@ -64,6 +72,10 @@ void LoadConfig() noexcept { char mod[MAX_PATH]{}; GetModuleFileNameA(g_self,mod
  g_config.reactions.stairDampingStrength=ReadFloat("reactions","stair_pelvis_strength",1.0f,ini);
  g_config.reactions.flinchStrength=ReadFloat("reactions","flinch_strength",1.0f,ini);
  g_config.reactions.gaitStrength=ReadFloat("reactions","weather_gait_strength",1.0f,ini);
+ g_config.reactions.wallRayBudget=ReadUnsigned("reactions","wall_ray_budget",8U,ini);
+ g_config.reactions.wallRayRateHz=ReadFloat("reactions","wall_ray_rate_hz",30.0f,ini);
+ g_config.reactions.wallRayLength=ReadFloat("reactions","wall_ray_length",0.80f,ini);
+ g_config.reactions.wallMaxDistance=ReadFloat("reactions","wall_max_distance",30.0f,ini);
  g_config.ik.maxDistance=ReadFloat("ik","max_distance",65.0f,ini); g_config.ik.rayRateHz=ReadFloat("ik","ray_rate_hz",30.0f,ini); g_config.ik.rayStart=ReadFloat("ik","ray_start",0.45f,ini); g_config.ik.rayLength=ReadFloat("ik","ray_length",1.50f,ini); g_config.ik.foot.maxStepUp=ReadFloat("ik","max_step_up",0.45f,ini); g_config.ik.foot.maxStepDown=ReadFloat("ik","max_step_down",0.45f,ini); g_config.ik.foot.maxPelvisDrop=ReadFloat("ik","max_pelvis_drop",0.40f,ini); g_config.ik.foot.maxPelvisRaise=ReadFloat("ik","max_pelvis_raise",0.05f,ini); g_config.ik.foot.maxFootTilt=ReadFloat("ik","max_foot_tilt_deg",35.0f,ini)*(saik::kPi/180.0f); g_config.ik.foot.ankleHeight=ReadFloat("ik","ankle_height",0.09f,ini); g_config.ik.foot.footHalflife=ReadFloat("ik","foot_halflife",0.05f,ini); g_config.ik.foot.pelvisHalflife=ReadFloat("ik","pelvis_halflife",0.08f,ini); g_config.ik.foot.tiltHalflife=ReadFloat("ik","tilt_halflife",0.06f,ini); g_cache.SetSettings(g_config.ik); g_reactions=AnyReactionEnabled()?&RunReactions:nullptr; }
 void EnsureConfig() noexcept { if(InterlockedCompareExchange(&g_configState,1,0)==0)LoadConfig(); }
 void DisableAfterException() noexcept { InterlockedExchange(&g_disabled,1); if(InterlockedCompareExchange(&g_exceptionLogged,1,0)==0)Log("anim: disabled after exception"); }
@@ -91,6 +103,16 @@ void ApplyPose(std::array<ik_pipeline::Mat34,64>& world, const RpHAnimHierarchy&
 }
 
 bool Hit(const Vec3& foot,const Vec3& up,ik_pipeline::GroundHit& out) noexcept { if(!g_api.processVerticalLine)return false; CColPoint cp{};CEntity* hitEntity=nullptr;const Vec3 origin=foot+up*g_config.ik.rayStart;const float endpoint=origin.z-g_config.ik.rayLength;const bool ok=g_api.processVerticalLine(ToGame(origin),endpoint,cp,hitEntity,true,true,true,true,false,false,nullptr);const Vec3 p=ToVec(cp.point),n=ToVec(cp.normal);if(!ok||!saik::IsFinite(p)||!saik::IsFinite(n))return false;out={true,p,n,cp.surfaceB};return true;}
+bool WallHit(const ik_pipeline::Ray& ray, ik_pipeline::GroundHit& out) noexcept {
+    if (!g_api.processLineOfSight || !ray.enabled || !std::isfinite(ray.length)) return false;
+    CColPoint cp{}; CEntity* hitEntity=nullptr;
+    const Vec3 target=ray.origin+ray.direction*ray.length;
+    const bool ok=g_api.processLineOfSight(ToGame(ray.origin),ToGame(target),cp,hitEntity,
+                                           true,false,false,true,false,false,false,false);
+    const Vec3 p=ToVec(cp.point),n=ToVec(cp.normal);
+    if(!ok||!saik::IsFinite(p)||!saik::IsFinite(n)) return false;
+    out={true,p,n,cp.surfaceB}; return true;
+}
 bool Eligible(CEntity* entity,void*& rwObject) noexcept { if(!entity)return false; auto* bytes=reinterpret_cast<std::uint8_t*>(entity); const std::uint32_t flags=*reinterpret_cast<const std::uint32_t*>(bytes+0x1C);const std::uint8_t type=static_cast<std::uint8_t>(bytes[0x36]&7U);if(!IsPedType(type)||(flags&(1U<<23))!=0U)return false;void* ped=entity;if(!g_api.isAlive(ped)||!g_api.isInControl(ped)||g_api.isInVehicle(ped))return false;rwObject=*reinterpret_cast<void**>(bytes+0x18);return rwObject!=nullptr;}
 ik_pipeline::Result RunIK(CEntity* entity, RpHAnimHierarchy& h, std::array<ik_pipeline::Mat34,64>& mats) {
     ik_pipeline::Result result;
@@ -185,6 +207,7 @@ void RunReactions(CEntity* entity, ik_pipeline::Mat34* mats, std::int32_t count,
     clump=reinterpret_cast<RpClump*>(rw);
     RpHAnimHierarchy* hierarchy=g_api.hierarchyFromClump ? g_api.hierarchyFromClump(clump) : nullptr;
     if (!hierarchy) return;
+    const std::uint64_t frameStamp=static_cast<std::uint64_t>(*reinterpret_cast<const std::uint32_t*>(kTimerFrameCounter));
     const float now=static_cast<float>(GetTickCount64())*0.001f;
     ReactionSlot* slot=FindReactionSlot(entity,rw,now);
     if (!slot) return;
@@ -208,13 +231,37 @@ void RunReactions(CEntity* entity, ik_pipeline::Mat34* mats, std::int32_t count,
     input.velocity={(std::isfinite(sx)?sx:0.0f),(std::isfinite(sy)?sy:0.0f),0};
     const float raw=*reinterpret_cast<const float*>(kTimerTimeStep);
     input.dt=std::isfinite(raw)&&raw>0.0f?raw/50.0f:1.0f/60.0f;
-    if (g_api.cameraPosition) { game_sa::Vec3* camera=g_api.cameraPosition(reinterpret_cast<void*>(kCameraGlobal)); if(camera) { input.target=ToVec(*camera); input.targetValid=saik::IsFinite(input.target); } }
+    Vec3 cameraPosition{}; bool haveCamera=false;
+    if (g_api.cameraPosition) { game_sa::Vec3* camera=g_api.cameraPosition(reinterpret_cast<void*>(kCameraGlobal)); if(camera) { cameraPosition=ToVec(*camera); haveCamera=saik::IsFinite(cameraPosition); input.target=cameraPosition; input.targetValid=haveCamera; } }
+    const float health=*reinterpret_cast<const float*>(bytes+kPedHealth);
+    void* damageEntity=*reinterpret_cast<void**>(bytes+kPedLastDamageEntity);
+    Vec3 damageDirection{};
+    if (damageEntity && bones.pelvis != nullptr) {
+        const std::uint8_t* damageBytes=reinterpret_cast<const std::uint8_t*>(damageEntity);
+        void* damageMatrix=*reinterpret_cast<void* const*>(damageBytes+kPlaceableMatrix);
+        if (damageMatrix) {
+            const game_sa::Vec3 damagePosition=*reinterpret_cast<const game_sa::Vec3*>(reinterpret_cast<const std::uint8_t*>(damageMatrix)+kMatrixPosition);
+            const Vec3 delta=bones.pelvis->pos-ToVec(damagePosition);
+            damageDirection=saik::NormalizeOr(delta,Vec3{});
+        }
+    }
+    const auto healthPoll=ik_pipeline::PollHealthFlinch(slot->health,entity,rw,health,now,0.01f,0.10f,damageDirection,damageEntity);
+    input.flinchEvent=healthPoll.triggered; input.flinch=healthPoll.event;
     ik_pipeline::GroundHit left{},right{};
-    if (bones.leftHand != nullptr && bones.rightHand != nullptr) {
+    if (g_config.reactions.wallBrace && bones.leftHand != nullptr && bones.rightHand != nullptr && haveCamera && bones.pelvis != nullptr) {
+        const float cameraDistance=saik::Length(bones.pelvis->pos-cameraPosition);
+        g_wallBudget.Begin(frameStamp,g_config.reactions.wallRayBudget);
         const auto wallPlan = ik_pipeline::PlanReactionWallRays(*bones.leftHand, *bones.rightHand, input.up,
                                                                  saik::Cross(input.up, input.forward), now,
-                                                                 slot->state.wallRays);
-        (void)wallPlan;
+                                                                 slot->state.wallRays,g_config.reactions.wallRayRateHz,
+                                                                 g_config.reactions.wallRayLength);
+        const float wallDistanceLimit=std::isfinite(g_config.reactions.wallMaxDistance) ? (std::min)(g_config.reactions.wallMaxDistance,30.0f) : 30.0f;
+        if (std::isfinite(cameraDistance) && cameraDistance <= wallDistanceLimit && wallPlan.shouldTrace) {
+            saik::WallHit leftWall{},rightWall{};
+            if (g_wallBudget.Reserve()) { ik_pipeline::GroundHit hit{}; if (WallHit(wallPlan.left,hit)) leftWall={hit.hit,hit.point,hit.normal}; }
+            if (g_wallBudget.Reserve()) { ik_pipeline::GroundHit hit{}; if (WallHit(wallPlan.right,hit)) rightWall={hit.hit,hit.point,hit.normal}; }
+            ik_pipeline::StoreReactionWallHits(slot->state.wallRays,leftWall,rightWall);
+        }
     }
     if (g_cache.CachedHits(entity,left,right)) {
         input.leftWall={false,left.point,left.normal}; input.rightWall={false,right.point,right.normal};
@@ -238,6 +285,17 @@ void RunReactions(CEntity* entity, ik_pipeline::Mat34* mats, std::int32_t count,
     (void)ik_pipeline::ApplyReactions(bones,slot->state,input);
 }
 
+saik::GaitParameters CachedGait(CEntity* entity) noexcept {
+    saik::WeatherSurfaceInput weather{};
+    ik_pipeline::GroundHit left{},right{};
+    if (g_cache.CachedHits(entity,left,right)) {
+        weather.leftSurface=left.surfaceB; weather.rightSurface=right.surfaceB;
+    }
+    weather.rain=saik::Saturate(*reinterpret_cast<const float*>(kWeatherRain));
+    weather.wetRoads=saik::Saturate(*reinterpret_cast<const float*>(kWeatherWetRoads));
+    return saik::MapWeatherSurface(weather);
+}
+
 void RunUnified(CEntity* entity) {
     EnsureRuntime(); void* rw=nullptr; if(!Eligible(entity,rw))return;
     RpHAnimHierarchy* h=g_api.hierarchyFromClump(reinterpret_cast<RpClump*>(rw)); if(!h||!g_api.matrixArray)return;
@@ -251,9 +309,16 @@ void RunUnified(CEntity* entity) {
         const float sy=*reinterpret_cast<const float*>(reinterpret_cast<std::uint8_t*>(entity)+kPedAnimMovingShift+4U);
         const float safe=std::isfinite(heading)?heading:0.0f; const Vec3 forward{std::sin(safe),std::cos(safe),0}; const Vec3 right{std::cos(safe),-std::sin(safe),0};
         mm_controller::TickInput input{}; input.vanillaPose=&g_vanilla; input.desiredVelocity=(std::isfinite(sx)&&std::isfinite(sy))?right*sx+forward*sy:Vec3{}; input.desiredFacing=forward;
+        const saik::GaitParameters gait=g_config.reactions.gait?CachedGait(entity):saik::GaitParameters{};
+        if (g_config.reactions.gait) {
+            const float amount=saik::Saturate(g_config.reactions.gaitStrength);
+            input.gaitEnabled=true;
+            input.gaitVelocityScale=1.0f+(gait.strideScale-1.0f)*amount;
+            input.gaitTrajectoryHalflifeBias=gait.caution*amount*0.08f;
+        }
         std::size_t root=0,left=0,rightBone=0; for(std::size_t b=0;b<g_skeleton.Size();++b){if(g_skeleton.parents[b]<0)root=b;if(g_skeleton.saBoneIds[b]==BONE_L_FOOT)left=b;if(g_skeleton.saBoneIds[b]==BONE_R_FOOT)rightBone=b;}
         const auto rm=ToMat(matrices[static_cast<std::size_t>(ids[root])]); const Quat inv=saik::Conjugate(MatrixRotation(rm)); const Vec3 rp=rm.pos; auto cp=[&](std::size_t b){const Vec3 p=ToMat(matrices[static_cast<std::size_t>(ids[b])]).pos;return saik::Rotate(inv,p-rp);};
-        input.currentFeature.leftFootPosition=cp(left); input.currentFeature.rightFootPosition=cp(rightBone); input.currentFeature.hipVelocity=input.desiredVelocity; input.state.alive=true; input.state.inControl=true;
+        input.currentFeature.leftFootPosition=cp(left); input.currentFeature.rightFootPosition=cp(rightBone); input.currentFeature.hipVelocity=input.gaitEnabled?input.desiredVelocity*input.gaitVelocityScale:input.desiredVelocity; input.state.alive=true; input.state.inControl=true;
         const float raw=*reinterpret_cast<const float*>(kTimerTimeStep); input.dt=std::isfinite(raw)&&raw>0.0f?raw/50.0f:1.0f/60.0f;
         const auto result=g_controller.Step(input); if(result.pose&&result.motionMatching)ApplyPose(work,*h,ids,*result.pose);
     }
@@ -263,7 +328,7 @@ void RunUnified(CEntity* entity) {
 }
 void Boundary(CEntity* entity) noexcept {try{RunUnified(entity);}catch(...){DisableAfterException();}}
 void __fastcall HookUpdate(CEntity* entity,void* edx) noexcept {const auto original=reinterpret_cast<UpdateRpHAnimFn>(g_hook.entry);if(original)original(entity);if(InterlockedCompareExchange(&g_disabled,0,0)==0){__try{Boundary(entity);}__except(GetExceptionCode()==EXCEPTION_ACCESS_VIOLATION||GetExceptionCode()==EXCEPTION_IN_PAGE_ERROR?EXCEPTION_EXECUTE_HANDLER:EXCEPTION_CONTINUE_SEARCH){DisableAfterException();}}(void)edx;}
-bool InstallHook(HMODULE self) noexcept {g_self=self;g_api.matrixArray=reinterpret_cast<GetMatrixArrayFn>(kGetMatrixArray);g_api.hierarchyFromClump=reinterpret_cast<GetHierarchyFromSkinClumpFn>(kGetHierarchyFromSkinClump);g_api.boneIdToIndex=reinterpret_cast<BoneIdToIndexFn>(kBoneIdToIndex);g_api.processVerticalLine=reinterpret_cast<ProcessVerticalLineFn>(kProcessVerticalLine);g_api.isAlive=reinterpret_cast<PedBoolFn>(kPedIsAlive);g_api.isInControl=reinterpret_cast<PedBoolFn>(kPedIsInControl);g_api.isPlayer=reinterpret_cast<PedBoolFn>(kPedIsPlayer);g_api.isInVehicle=&PedIsInVehicle;g_api.cameraPosition=reinterpret_cast<GetGameCamPositionFn>(kCameraGetPosition);HMODULE exe=GetModuleHandleA(nullptr);if(!ik_hook::IsSa10UsModule(exe,kUpdateRpHAnim-kImageBase))return false;g_mutex=CreateMutexA(nullptr,FALSE,"Local\\GTA-SA-Remaster-Unified-Animation-ASI");if(!g_mutex||GetLastError()==ERROR_ALREADY_EXISTS){if(g_mutex){CloseHandle(g_mutex);g_mutex=nullptr;}Log("anim: second ASI refused");return false;}static constexpr std::uint8_t expected[]={0x56,0x8B,0xF1,0x8B,0x46,0x18};if(!ik_hook::InstallJump(reinterpret_cast<void*>(kUpdateRpHAnim),reinterpret_cast<void*>(&HookUpdate),expected,sizeof(expected),g_hook)){Log("anim: hook prologue mismatch or patch failed");CloseHandle(g_mutex);g_mutex=nullptr;return false;}return true;}
+bool InstallHook(HMODULE self) noexcept {g_self=self;g_api.matrixArray=reinterpret_cast<GetMatrixArrayFn>(kGetMatrixArray);g_api.hierarchyFromClump=reinterpret_cast<GetHierarchyFromSkinClumpFn>(kGetHierarchyFromSkinClump);g_api.boneIdToIndex=reinterpret_cast<BoneIdToIndexFn>(kBoneIdToIndex);g_api.processLineOfSight=reinterpret_cast<ProcessLineOfSightFn>(kProcessLineOfSight); g_api.processVerticalLine=reinterpret_cast<ProcessVerticalLineFn>(kProcessVerticalLine);g_api.isAlive=reinterpret_cast<PedBoolFn>(kPedIsAlive);g_api.isInControl=reinterpret_cast<PedBoolFn>(kPedIsInControl);g_api.isPlayer=reinterpret_cast<PedBoolFn>(kPedIsPlayer);g_api.isInVehicle=&PedIsInVehicle;g_api.cameraPosition=reinterpret_cast<GetGameCamPositionFn>(kCameraGetPosition);HMODULE exe=GetModuleHandleA(nullptr);if(!ik_hook::IsSa10UsModule(exe,kUpdateRpHAnim-kImageBase))return false;g_mutex=CreateMutexA(nullptr,FALSE,"Local\\GTA-SA-Remaster-Unified-Animation-ASI");if(!g_mutex||GetLastError()==ERROR_ALREADY_EXISTS){if(g_mutex){CloseHandle(g_mutex);g_mutex=nullptr;}Log("anim: second ASI refused");return false;}static constexpr std::uint8_t expected[]={0x56,0x8B,0xF1,0x8B,0x46,0x18};if(!ik_hook::InstallJump(reinterpret_cast<void*>(kUpdateRpHAnim),reinterpret_cast<void*>(&HookUpdate),expected,sizeof(expected),g_hook)){Log("anim: hook prologue mismatch or patch failed");CloseHandle(g_mutex);g_mutex=nullptr;return false;}return true;}
 void TryInstall(HMODULE self) noexcept {if(InterlockedCompareExchange(&g_installState,1,0)!=0)return;if(InstallHook(self)){InterlockedExchange(&g_installState,2);Log("anim: hook installed");}else InterlockedExchange(&g_installState,3);}
 }
 extern "C" __declspec(dllexport) void InitializeASI() noexcept {HMODULE self=nullptr;GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,reinterpret_cast<LPCSTR>(&InitializeASI),&self);TryInstall(self);}
