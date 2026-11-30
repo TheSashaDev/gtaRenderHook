@@ -8,7 +8,7 @@ folder and the tool never overwrites input files.
 ## Usage
 
 ```bash
-PYTHONPATH=../satools:../samesh:../sahlod python -m sahlod config.json
+PYTHONPATH=../satools:../samesh:../sapipe:../sahlod python -m sahlod config.json
 ```
 
 Example `config.json` (paths are relative to the config file):
@@ -30,7 +30,7 @@ Example `config.json` (paths are relative to the config file):
 The current writer emits platform-independent RenderWare 3.6 DFF geometry,
 per-material batches, UV set 0, prelight colours, and an uncompressed PC TXD
 container. If `txd_dir` is supplied, the tool decodes matching TXDs from the
-player copy via the sibling `satxd` decoder and writes those explicitly selected
+player copy via the `satxd` decoder from `../sapipe` and writes those explicitly selected
 pixels into the generated TXD; otherwise it writes an empty dictionary while
 retaining source texture names. This keeps the repository free of Rockstar
 files.
