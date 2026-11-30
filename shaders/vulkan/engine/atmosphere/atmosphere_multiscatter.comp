@@ -1,0 +1,9 @@
+#version 450
+#extension GL_GOOGLE_include_directive : enable
+#include "atmosphere_shared.h"
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(binding=0,set=0,rgba16f) uniform image2D multiscatter_lut;
+layout(binding=1,set=0) uniform texture2D transmittance_lut;
+layout(binding=3,set=0) uniform sampler atmosphere_sampler;
+layout(binding=4,set=0) uniform AtmosphereBlock { vec4 planet; vec4 radii; vec4 rayleigh; vec4 mie; vec4 ozone; } atmosphere_block;
+void main(){ ivec2 px=ivec2(gl_GlobalInvocationID.xy); ivec2 sz=imageSize(multiscatter_lut); if(any(greaterThanEqual(px,sz)))return; vec2 uv=(vec2(px)+0.5)/vec2(sz); float mu=uv.x*2.0-1.0; float h=uv.y; vec3 single=vec3(0.0); for(int n=0;n<16;n++){ float a=(float(n)+0.5)/16.0*2.0*3.14159265; vec3 d=normalize(vec3(cos(a)*atm_safe_sqrt(1.0-mu*mu),sin(a)*atm_safe_sqrt(1.0-mu*mu),mu)); vec3 tr=textureLod(sampler2D(transmittance_lut,atmosphere_sampler),vec2(0.5+0.5*mu,h),0.0).rgb; single+=tr*(0.5+0.5*max(d.z,0.0)); } single/=16.0; imageStore(multiscatter_lut,px,vec4(single*0.35,1.0)); }
