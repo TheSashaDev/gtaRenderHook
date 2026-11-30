@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+arch="${1:-Win32}"
+config="${2:-Release}"
+case "$arch" in Win32|x64) ;; *) echo "arch must be Win32 or x64" >&2; exit 2;; esac
+case "$config" in Release|Debug) ;; *) echo "config must be Release or Debug" >&2; exit 2;; esac
+cd "$(dirname "$0")/../.."
+cmake -S remaster/lodfix -B "build/ci/lodfix-$arch" -A "$arch" -D CMAKE_MSVC_RUNTIME_LIBRARY='MultiThreaded$<$<CONFIG:Debug>:Debug>'
+cmake --build "build/ci/lodfix-$arch" --config "$config" --parallel
+if [[ "$config" == Release ]]; then ctest --test-dir "build/ci/lodfix-$arch" -C Release --output-on-failure; fi
+if [[ "$arch" == Win32 ]]; then mkdir -p build/artifacts; cp "build/ci/lodfix-$arch/$config/remaster_lodfix.asi" build/artifacts/; fi
