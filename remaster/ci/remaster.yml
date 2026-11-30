@@ -61,6 +61,21 @@ jobs:
         shell: pwsh
       - run: bash remaster/ci/renderer.sh 2>&1 | tee ci.log
         shell: bash
+      # The upstream CMake resource helper does not deploy glslangValidator;
+      # fail the Windows release before upload if the SDK binary is absent.
+      - name: Verify packaged shader compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $validator = Join-Path $env:VULKAN_SDK 'Bin\glslangValidator.exe'
+          $staged = Join-Path $env:GITHUB_WORKSPACE 'artifacts\gtasa\glslangValidator.exe'
+          if (-not (Test-Path -LiteralPath $validator -PathType Leaf)) { throw "Vulkan SDK glslangValidator.exe is missing: $validator" }
+          if (-not (Test-Path -LiteralPath $staged -PathType Leaf)) { throw "Renderer artifact is missing glslangValidator.exe: $staged" }
+          Write-Host "Verified runtime shader compiler: $staged"
+          & $validator --version
+      - name: Compile packaged renderer shaders
+        shell: bash
+        run: bash remaster/ci/compile-shaders.sh "$GITHUB_WORKSPACE/artifacts/gtasa" "$GITHUB_WORKSPACE/remaster/ci/shader-paths.txt"
       - if: always()
         uses: actions/upload-artifact@v6
         with: { name: gtasa-renderhook, path: artifacts/gtasa, if-no-files-found: warn }
