@@ -1,0 +1,15 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "ddgi_common.glsl"
+layout(local_size_x=64,local_size_y=1,local_size_z=1) in;
+void main() {
+    uint linear=gl_GlobalInvocationID.x; uint total=DDGIProbeCount(0u)+DDGIProbeCount(1u); if(linear>=total)return;
+    float old=imageLoad(ddgi_classification,ivec2(linear,0)).r; vec3 relocation=imageLoad(ddgi_relocation,ivec2(linear,0)).xyz;
+    bool relocated=dot(relocation,relocation)>DDGI_PROBE_CLASSIFY_THRESHOLD*DDGI_PROBE_CLASSIFY_THRESHOLD;
+    float state;
+    if(ddgi.frame_info.z!=0u || old<0.5 || old!=old) state=2.0;                 // NewlyAwake
+    else if(relocated && old>=4.0) state=3.0; // NewlyVigilant
+    else if(old==2.0 || old==3.0) state=4.0; // Awake
+    else state=5.0;                        // Vigilant
+    imageStore(ddgi_classification,ivec2(linear,0),vec4(state,0,0,1));
+}
