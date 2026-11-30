@@ -1,0 +1,8 @@
+#version 450
+#extension GL_GOOGLE_include_directive : enable
+#include "../include/atmosphere_shared.h"
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(binding=0,set=0,rgba16f) uniform image2D transmittance_lut;
+layout(binding=1,set=0) uniform AtmosphereBlock { vec4 planet; vec4 radii; vec4 rayleigh; vec4 mie; vec4 ozone; } atmosphere_block;
+AtmosphereParams load_params(){ AtmosphereParams p; p.planet_center=atmosphere_block.planet.xyz; p.bottom_radius=atmosphere_block.radii.x; p.top_radius=atmosphere_block.radii.y; p.rayleigh_scale_height=atmosphere_block.radii.z; p.mie_scale_height=atmosphere_block.radii.w; p.ozone_center_height=atmosphere_block.ozone.x; p.ozone_width=atmosphere_block.ozone.y; p.rayleigh_scattering=atmosphere_block.rayleigh.xyz; p.mie_scattering=atmosphere_block.mie.x; p.mie_absorption=atmosphere_block.mie.yzw; p.ozone_absorption=atmosphere_block.ozone.zww; p.ground_albedo=vec3(0.1); p.exposure=1.0; return p; }
+void main(){ ivec2 px=ivec2(gl_GlobalInvocationID.xy); ivec2 sz=imageSize(transmittance_lut); if(any(greaterThanEqual(px,sz)))return; vec2 uv=(vec2(px)+0.5)/vec2(sz); AtmosphereParams p=load_params(); vec2 hc=atm_height_cosine_from_transmittance_uv(uv,p); vec3 o=p.planet_center+vec3(0.0,0.0,p.bottom_radius+hc.x); vec3 d=normalize(vec3(atm_safe_sqrt(1.0-hc.y*hc.y),0.0,hc.y)); float dist=atm_segment_to_top(o,d,p); vec3 t=dist>0.0?atm_transmittance(o,d,dist,p):vec3(1.0); imageStore(transmittance_lut,px,vec4(t,1.0)); }
