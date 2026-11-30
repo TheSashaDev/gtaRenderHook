@@ -1,0 +1,22 @@
+#version 460
+#extension GL_EXT_ray_tracing : require
+#extension GL_EXT_scalar_block_layout : require
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require
+#extension GL_EXT_nonuniform_qualifier : enable
+#extension GL_GOOGLE_include_directive : enable
+#include "raycommon.glsl"
+struct DDGIPayload { vec4 radiance_distance; };
+layout(location=0) rayPayloadInEXT DDGIPayload payload;
+hitAttributeEXT vec2 attribs;
+layout(binding=9,set=0) uniform sampler baseSampler;
+layout(binding=0,set=2,scalar) buffer ScnDesc { sceneDesc i[]; } scnDesc;
+layout(binding=1,set=2,scalar) buffer Vertices { Vertex v[]; } vertices[];
+layout(binding=2,set=2) buffer Indices { uint16_t i[]; } indices[];
+layout(binding=3,set=2) uniform texture2D textures[];
+layout(binding=4,set=2,scalar) buffer MatDesc { MaterialDesc i[]; } matDesc;
+void main() {
+    uint obj=uint(scnDesc.i[gl_InstanceID].objId); uvec3 ind=uvec3(indices[nonuniformEXT(obj)].i[3u*uint(gl_PrimitiveID)],indices[nonuniformEXT(obj)].i[3u*uint(gl_PrimitiveID)+1u],indices[nonuniformEXT(obj)].i[3u*uint(gl_PrimitiveID)+2u]);
+    Vertex v0=vertices[nonuniformEXT(obj)].v[ind.x]; Vertex v1=vertices[nonuniformEXT(obj)].v[ind.y]; Vertex v2=vertices[nonuniformEXT(obj)].v[ind.z]; vec3 b=vec3(1.0-attribs.x-attribs.y,attribs.x,attribs.y); vec2 tc=v0.uv.xy*b.x+v1.uv.xy*b.y+v2.uv.xy*b.z;
+    MaterialDesc m=matDesc.i[scnDesc.i[gl_InstanceID].txtOffset+int(v0.material)]; float alpha=unpackUnorm4x8(floatBitsToUint(m.extras.w)).a; if(m.albedo_tex>=0) alpha*=texture(sampler2D(textures[nonuniformEXT(uint(m.albedo_tex))],baseSampler),tc).a; if(alpha<0.5) ignoreIntersectionEXT();
+}

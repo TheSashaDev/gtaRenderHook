@@ -1,0 +1,12 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "ddgi_common.glsl"
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    for(uint c=0u;c<2u;++c) {
+        uint irrW=256u,irrH=2048u,distW=512u,distH=4096u;
+        if(p.x<int(irrW)&&p.y<int(irrH)) { uint probe=DDGIProbeFromIrrTexel(c,p); ivec2 local=p%int(DDGI_IRRADIANCE_SIDE); if(local.x==0||local.x==int(DDGI_IRRADIANCE_SIDE)-1||local.y==0||local.y==int(DDGI_IRRADIANCE_SIDE)-1) { ivec2 src=ivec2(DDGIAtlasCoord(c,probe,DDGI_IRRADIANCE_SIDE,clamp(local,ivec2(1),ivec2(int(DDGI_IRRADIANCE_INTERIOR_SIDE))))); vec4 v=c==0u?imageLoad(ddgi_irr0,src):imageLoad(ddgi_irr1,src); if(c==0u)imageStore(ddgi_irr0,p,v);else imageStore(ddgi_irr1,p,v); } }
+        if(p.x<int(distW)&&p.y<int(distH)) { uint probe=DDGIProbeFromDistanceTexel(c,p); ivec2 local=p%int(DDGI_DISTANCE_SIDE); if(local.x==0||local.x==int(DDGI_DISTANCE_SIDE)-1||local.y==0||local.y==int(DDGI_DISTANCE_SIDE)-1) { ivec2 src=ivec2(DDGIAtlasCoord(c,probe,DDGI_DISTANCE_SIDE,clamp(local,ivec2(1),ivec2(int(DDGI_DISTANCE_INTERIOR_SIDE))))); vec4 v=c==0u?imageLoad(ddgi_dist0,src):imageLoad(ddgi_dist1,src); if(c==0u)imageStore(ddgi_dist0,p,v);else imageStore(ddgi_dist1,p,v); } }
+    }
+}
