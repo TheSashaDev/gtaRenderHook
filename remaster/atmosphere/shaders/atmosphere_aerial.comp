@@ -1,0 +1,7 @@
+#version 450
+#extension GL_GOOGLE_include_directive : enable
+#include "../include/atmosphere_shared.h"
+layout(local_size_x=4,local_size_y=4,local_size_z=4) in;
+layout(binding=0,set=0,rgba16f) uniform image3D aerial_perspective;
+layout(binding=1,set=0) uniform AerialBlock { vec4 camera; vec4 haze; vec4 fog; } aerial_block;
+void main(){ ivec3 px=ivec3(gl_GlobalInvocationID.xyz); ivec3 sz=imageSize(aerial_perspective); if(any(greaterThanEqual(px,sz)))return; vec3 uv=(vec3(px)+0.5)/vec3(sz); float distance=32000.0*uv.z*uv.z; float height=max(aerial_block.camera.y,0.0); float tr=atm_height_fog_transmittance(height,distance,aerial_block.haze.w,max(aerial_block.fog.w,1.0)); vec3 inscatter=aerial_block.haze.rgb*(1.0-tr); imageStore(aerial_perspective,px,vec4(inscatter,tr)); }
