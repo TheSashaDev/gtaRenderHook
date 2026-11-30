@@ -1,0 +1,20 @@
+#version 460
+#extension GL_GOOGLE_include_directive : enable
+#include "../include/gpucull_shared.h"
+/* Reduction follows the standard hierarchical-Z construction described by
+ * Arseny Kapoulkine, "niagara" (https://github.com/zeux/niagara), and
+ * the Hierarchical-Z map based occlusion-culling writeups.
+ * set 0, binding 0: r32f source depth (base depth or prior HZB mip).
+ * set 0, binding 1: r32f destination HZB mip. Dispatch ceil(dst/8).
+ * Push constants: source/destination extents, reverse-Z flag. */
+layout(local_size_x=8,local_size_y=8,local_size_z=1) in;
+layout(set=0,binding=0,r32f) uniform readonly image2D uSource;
+layout(set=0,binding=1,r32f) uniform writeonly image2D uDestination;
+layout(push_constant) uniform HzbPush { ivec2 sourceExtent; ivec2 destinationExtent; uint reverseZ; } pc;
+void main(){
+ ivec2 d=ivec2(gl_GlobalInvocationID.xy); if(any(greaterThanEqual(d,pc.destinationExtent)))return;
+ /* Keep the FARTHEST depth of the block: max for standard Z, min for reverse Z. */
+ float v=pc.reverseZ!=0u?1.0:0.0;
+ for(int oy=0;oy<2;++oy)for(int ox=0;ox<2;++ox){ivec2 s=d*2+ivec2(ox,oy);if(all(lessThan(s,pc.sourceExtent))){float z=imageLoad(uSource,s).r;v=pc.reverseZ!=0u?min(v,z):max(v,z);}}
+ imageStore(uDestination,d,vec4(v,0.0,0.0,1.0));
+}
