@@ -21,4 +21,14 @@ echo "=== configure x86 ==="
 cmake -S "$ws" -B "$ws/build/x86" -A Win32 "${common[@]}" -DVCPKG_TARGET_TRIPLET=x86-windows-static
 echo "=== build x86 render hook ==="
 cmake --build "$ws/build/x86" --config "$BUILD_TYPE" --parallel --target gta_sa_render_hook -- /p:TreatWarningsAsErrors=false
+# Upstream CMake's resource helper copies shaders but does not copy the
+# executable used by VulkanShader.cpp. Stage the SDK validator explicitly so
+# the first runtime shader compile cannot depend on PATH.
+validator="$VULKAN_SDK/Bin/glslangValidator.exe"
+if [ ! -f "$validator" ]; then
+  echo "renderer.sh: FATAL: Vulkan SDK validator not found: $validator" >&2
+  exit 1
+fi
+cp "$validator" "$ws/artifacts/gtasa/glslangValidator.exe"
+echo "Staged runtime shader compiler: $ws/artifacts/gtasa/glslangValidator.exe"
 echo "RENDERER BUILD OK"
