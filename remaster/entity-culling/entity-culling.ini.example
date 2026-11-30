@@ -1,0 +1,10 @@
+[culling]
+; Render-only mode; simulation hooks are never installed.
+enable=true
+; Reserved for a future main-thread ray queue; unknown/pending is always visible.
+occlusion_enable=false
+minimum_radius_m=15.0
+hidden_frames=3
+ray_budget_per_frame=8
+max_cache_age_frames=12
+debug_log=false
